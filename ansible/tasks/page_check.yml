@@ -1,0 +1,12 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 주요 서비스가 켜져 있는지
+  ansible.builtin.command: "systemctl is-active {{ main_services[inventory_hostname] | join(' ') }}"
+  changed_when: false
+
+- name: 점검용 페이지가 정상인지
+  ansible.builtin.uri: {url: "https://web/", ca_path: /etc/opslab/ca.crt, return_content: true}
+  register: page
+  until: page.status == 200 and '정상' in page.content
+  retries: 10
+  delay: 2
+  delegate_to: ops

@@ -8,11 +8,13 @@
 #   test     4단계 시험 모두 실행
 #   detect   일부러 망가뜨려 시험이 잡는지 확인
 #   recover-db  잃어버린 db 서버를 새로 만들고 백업으로 되살리기
+#   daily    일일 점검(바꾸지 않음)
+#   update   보안 업데이트를 app, web, db, ops 순서로 한 대씩 적용
 #   down     서버 끄기(데이터는 남음)
 #   start    껐던 서버 켜기
 #   destroy  서버와 데이터 볼륨을 모두 지우기(-Force 필요)
 param(
-  [ValidateSet('up', 'apply', 'drift', 'check', 'versions', 'test', 'detect', 'recover-db', 'down', 'start', 'destroy')][string]$Command = 'up',
+  [ValidateSet('up', 'apply', 'drift', 'check', 'versions', 'test', 'detect', 'recover-db', 'daily', 'update', 'down', 'start', 'destroy')][string]$Command = 'up',
   [switch]$Save, [switch]$Force
 )
 $ErrorActionPreference = 'Stop'
@@ -162,6 +164,8 @@ switch ($Command) {
     Invoke-Checked '설정 배포' { docker exec opslab-ops bash /srv/repo/ansible/deploy.sh }
     Write-Step '복구 완료'
   }
+  'daily' { docker exec opslab-ops python3 -B /srv/repo/tests/daily_check.py; exit $LASTEXITCODE }
+  'update' { Invoke-Checked '업데이트' { docker exec -e ANSIBLE_CONFIG=/srv/repo/ansible/ansible.cfg -e LC_ALL=C.UTF-8 opslab-ops flock -w 900 /run/opslab-deploy.lock ansible-playbook /srv/repo/ansible/update.yml } }
   'down' { Invoke-Checked '서버 끄기' { docker compose stop } }
   'start' { Invoke-Checked '서버 켜기' { docker compose start }; Wait-Servers }
   'destroy' {

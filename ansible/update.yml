@@ -1,0 +1,42 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 보안 업데이트를 app → web → db → ops 순서로 한 대씩 적용한다(FR-19).
+# 한 대가 실패하면 다음 서버로 넘어가지 않는다. lab.ps1 update로 실행한다.
+- name: 한 대씩 보안 업데이트
+  hosts: [app, web, db, ops]
+  gather_facts: false
+  serial: 1
+  max_fail_percentage: 0
+  vars:
+    main_services: {app: [opslab-app], web: [nginx], db: [mariadb], ops: [grafana-server]}
+  tasks:
+    - name: 시작 전에 점검용 페이지가 정상인지 확인
+      ansible.builtin.include_tasks: tasks/page_check.yml
+
+    - name: 적용할 보안 업데이트
+      ansible.builtin.command: dnf -q updateinfo list --security --updates
+      register: pending
+      changed_when: false
+
+    - name: 보안 업데이트 적용
+      ansible.builtin.dnf: {name: "*", state: latest, security: true, update_cache: true}
+      register: updated
+
+    - name: 바뀐 파일을 아직 옛것으로 쓰고 있는 서비스
+      ansible.builtin.shell: |
+        # 지워진 라이브러리나 실행 파일을 붙잡고 있는 프로세스의 서비스 이름
+        grep -lE ' /usr/.*\(deleted\)$' /proc/[0-9]*/maps 2>/dev/null | cut -d/ -f3 | while read -r p; do
+          sed -nE 's#.*/([^/]+\.service)$#\1#p' /proc/$p/cgroup 2>/dev/null
+        done | sort -u | grep -vE '^(user@|dbus|systemd-)' || true
+      register: stale
+      changed_when: false
+
+    - name: 그 서비스 다시 시작
+      ansible.builtin.systemd_service: {name: "{{ item }}", state: restarted}
+      loop: "{{ stale.stdout_lines }}"
+
+    - name: 서비스와 점검용 페이지 확인
+      ansible.builtin.include_tasks: tasks/page_check.yml
+
+    - name: 결과
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: 업데이트 {{ pending.stdout_lines | length }}건, 다시 시작한 서비스 {{ stale.stdout_lines | join(', ') or '없음' }}"
