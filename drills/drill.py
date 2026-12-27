@@ -123,7 +123,7 @@ DRILLS = {
               "fault": "mariadb -NBe 'LOCK TABLES opslab.checks WRITE; SELECT COUNT(*), MAX(id) FROM opslab.checks; CHECKSUM TABLE opslab.checks; DROP TABLE opslab.checks'",
               "look": [("app", "journalctl -u opslab-app -n 1 --no-pager -o cat | cut -c1-200"), ("db", "mariadb -NBe 'show tables from opslab' | wc -l")],
               "fix": ("ops", "s='ssh -i /srv/ops/ssh/deploy -o UserKnownHostsFile=/srv/ops/ssh/known_hosts deploy@app sudo systemctl'; $s stop opslab-app; opslab-db-restore before-drop; c=$?; "
-                             "echo \"CHECK $(ssh -i /srv/ops/ssh/deploy -o UserKnownHostsFile=/srv/ops/ssh/known_hosts deploy@db \"sudo mariadb -NBe 'SELECT COUNT(*), MAX(id) FROM opslab.checks; CHECKSUM TABLE opslab.checks'\" | xargs)\"; $s start opslab-app; exit $c")},
+                             "echo \"CHECK $(ssh -i /srv/ops/ssh/deploy -o UserKnownHostsFile=/srv/ops/ssh/known_hosts deploy@db \"sudo mariadb -NBe 'SELECT COUNT(*), MAX(id) FROM opslab.checks; CHECKSUM TABLE opslab.checks'\" | xargs)\"; [ $c = 0 ] && $s start opslab-app; exit $c")},
     "DR-08": {"server": "db", "alert": "A-03", "host": True, "look": [("ops", "getent hosts db || echo 'db 주소를 찾을 수 없음'; timeout 3 bash -c '</dev/tcp/10.77.0.13/22' 2>&1 | tail -1 | cut -c1-120")]},
     "DR-09": {"server": "db", "alert": "A-07", "host": True, "look": [("db", "stat -c 'PID 1 시작 %y' /proc/1 | cut -c1-29; systemctl is-system-running; journalctl -u mariadb --no-pager -o cat | grep -iE 'recovery|ready for connections' | tail -3 | cut -c1-160")], "fix": None},
     "DR-10": {"server": "db", "alert": "A-09",

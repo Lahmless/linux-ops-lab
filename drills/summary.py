@@ -23,6 +23,21 @@ def judge(values, goal):
     return middle, "" if goal is None else ("지킴" if middle <= goal else "못 지킴")
 
 
+def lost(row):
+    """잃은 데이터. 시간만 보면 옛 데이터로 되살아난 것을 놓친다."""
+    if row["drill"] == "DR-08":
+        last = re.findall(r"\d{4}-\d\d-\d\d (\d\d):(\d\d):(\d\d)", row["fix_output"])[-1]
+        sec = lambda t: int(t[0]) * 3600 + int(t[1]) * 60 + int(t[2])
+        return f", 마지막 {show((sec(row['start'].split(':')) - sec(last)) % 86400)} 치를 잃음"
+    if row["drill"] == "DR-07":
+        check = re.search(r"CHECK (\d+) \d+ \S+ (\d+)", row["fix_output"])
+        whole = row["fault_output"].split()
+        if check and (check[1], check[2]) != (whole[0], whole[3]):
+            return f", **{int(whole[0]) - int(check[1])}건을 잃음**"
+        return ", 지우기 직전과 체크섬까지 같음" if check else ""
+    return "" if int(row["after"][0]) >= int(row["before"][0]) else ", **기록이 줄어듦**"
+
+
 def main():
     rows = {}
     with open(sys.argv[1] if len(sys.argv) > 1 else "drills/results.jsonl", encoding="utf-8") as source:
@@ -44,7 +59,7 @@ def main():
     for (drill, number), row in sorted(rows.items()):
         kinds = Counter(re.sub(r"^\S+ \[(..)\] (A-\d+) .*\((\w+)\)$", r"\2 \3 \1", m) for m in row["mails"])
         odd = "" if all(v == 1 for v in kinds.values()) else " ← 한 번씩이 아님"
-        print(f"| {drill} | {number} | {', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))}{odd} | {row['before'][0]} → {row['after'][0]} |")
+        print(f"| {drill} | {number} | {', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))}{odd} | {row['before'][0]} → {row['after'][0]}{lost(row)} |")
 
 
 if __name__ == "__main__":
