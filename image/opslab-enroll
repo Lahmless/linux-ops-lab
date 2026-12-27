@@ -1,0 +1,33 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 빈 서버를 Ansible이 접속할 수 있는 상태로 만든다. PC의 lab.ps1이 docker exec로 부른다.
+#   deploy-key            ops: 배포용 키를 만들고 공개 키를 출력
+#   server <공개 키>      모든 서버: deploy 계정에 공개 키를 넣고 호스트 키를 출력
+#   known <이름> <주소> <호스트 키>   ops: 접속할 서버의 호스트 키를 기록
+#   person <계정> <공개 키>          ops: 사람 계정의 공개 키를 보관
+#   controller            ops: ansible-core 설치
+set -Eeuo pipefail
+SSH=/srv/ops/ssh
+case "${1:-}" in
+  deploy-key)
+    install -d -m 700 /srv/ops/secrets "$SSH" "$SSH/people"
+    [ -f "$SSH/deploy" ] || ssh-keygen -q -t ed25519 -N '' -C deploy@ops -f "$SSH/deploy"
+    cat "$SSH/deploy.pub" ;;
+  server)
+    id deploy >/dev/null 2>&1 || useradd -u 900 -m -s /bin/bash -K PASS_MAX_DAYS=-1 deploy
+    install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+    # ops에서 오는 접속만 받는다
+    printf 'from="10.77.0.10",no-agent-forwarding,no-port-forwarding,no-X11-forwarding %s\n' "$2" > /home/deploy/.ssh/authorized_keys
+    chown deploy:deploy /home/deploy/.ssh/authorized_keys; chmod 600 /home/deploy/.ssh/authorized_keys
+    echo 'deploy ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/10-deploy; chmod 440 /etc/sudoers.d/10-deploy
+    for _ in $(seq 50); do [ -s /etc/ssh/ssh_host_ed25519_key.pub ] && break; sleep 0.2; done
+    cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub ;;
+  known)
+    touch "$SSH/known_hosts"; sed -i "/^$2,/d" "$SSH/known_hosts"
+    echo "$2,$3 $4" >> "$SSH/known_hosts" ;;
+  person)
+    echo "$3" > "$SSH/people/$2.pub" ;;
+  controller)
+    rpm -q ansible-core >/dev/null || dnf -y -q install --setopt=install_weak_deps=False ansible-core ;;
+  *) echo "쓰는 법: opslab-enroll deploy-key|server|known|person|controller" >&2; exit 2 ;;
+esac
