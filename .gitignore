@@ -1,0 +1,31 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+id_*
+.vault_pass
+secrets/
+
+# 실행 결과와 가상 머신 파일
+*.log
+*.retry
+.vagrant/
+*.vdi
+*.vhdx
+*.qcow2
+backup/
+
+# OS와 편집기
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+__pycache__/
+
+# 로컬 작업 메모
+AGENTS.md
+CLAUDE.md
+HANDOFF.md
