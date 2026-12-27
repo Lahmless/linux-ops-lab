@@ -4,6 +4,8 @@ global(
   defaultNetstreamDriver="ossl"
   defaultNetstreamDriverCAFile="/etc/opslab/ca.crt"
 {% if inventory_hostname == 'ops' %}
+  # Rocky의 서비스 파일은 그룹의 읽기까지 막는다. 조회자가 모은 로그를 읽을 수 있게 푼다
+  umask="0027"
   defaultNetstreamDriverCertFile="/etc/opslab/tls.crt"
   defaultNetstreamDriverKeyFile="/etc/opslab/tls.key"
 {% endif %}

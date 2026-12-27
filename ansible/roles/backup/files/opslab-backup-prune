@@ -6,6 +6,8 @@ cd /
 for server in ops web app db; do
   RESTIC_PASSWORD=$(< "/srv/ops/secrets/restic_$server"); export RESTIC_PASSWORD
   r() { runuser -u restserver -- /usr/local/bin/restic --no-cache --quiet -r "/srv/ops/backup/$server" "$@"; }
+  # 백업하다 죽은 서버가 남긴 오래된 잠금만 푼다. 쓰고 있는 잠금은 그대로 둔다
+  r unlock
   r forget --tag etc --keep-daily 7 --keep-weekly 4
   if [ "$server" = db ]; then
     r forget --tag db-full --keep-daily 7 --keep-weekly 4
