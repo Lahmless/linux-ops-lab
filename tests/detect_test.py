@@ -63,6 +63,7 @@ BREAKS = [
     ("D-27", "db", "DB 지표가 끊김", "기능", "FR-16", "systemctl stop mysqld_exporter; sleep 20", "systemctl start mysqld_exporter; sleep 20"),
     ("D-28", "ops", "백업을 지울 수 있게 엶", "백업", "FR-15", *edit("/etc/systemd/system/opslab-rest-server.service", "'s/ --append-only//'", f"{UNIT} opslab-rest-server; sleep 1")),
     ("D-29", "db", "표의 내용이 빠진 백업", "백업", "FR-14", *edit("/usr/local/sbin/opslab-backup", "'s/--single-transaction/--single-transaction --no-data/'")),
+    ("D-30", "app", "예약 작업의 제한 시간을 없앰", "백업", "FR-13", *edit("/usr/local/sbin/opslab-job", "'s/^timeout -k 10 [^ ]* //'")),
 ]
 
 

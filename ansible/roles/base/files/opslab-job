@@ -7,7 +7,10 @@ name=$1; shift
 file=/var/lib/opslab/textfile/job_$name.prom
 last_ok=$(sed -n 's/^opslab_job_last_success_timestamp_seconds{.*} //p' "$file" 2>/dev/null)
 start=$(date +%s)
-"$@"; code=$?
+# 끝나지 않는 작업은 실패로 끝낸다. 백업 보관소가 꺼지면 restic은 오래 다시 시도해서, 그대로 두면 실패 알림이 오지 않는다.
+# 백업은 5분, 나머지는 30분(설정 배포와 겹치면 최대 15분을 기다린다). 넘기면 종료 코드 124가 남는다
+case $name in backup-*) limit=300 ;; *) limit=1800 ;; esac
+timeout -k 10 "${OPSLAB_JOB_LIMIT:-$limit}" "$@"; code=$?
 end=$(date +%s)
 [ $code -eq 0 ] && last_ok=$end
 {

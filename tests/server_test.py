@@ -359,6 +359,11 @@ def backup():
     match = re.findall(r"opslab\.checks: (\d+)건.*?\nopslab\.checks\s+(\d+)", log, re.S)
     first, second = original.split("\n")[0], original.split()[-1]
     record("FR-14", "ops", "되살린 표의 건수와 체크섬이 원본과 같음", code == 0 and match and match[-1] == (first, second) and int(first) > 0, f"원본 {first}건 {second} / 되살린 것 {match[-1:]}")
+    for s in SERVERS:
+        # 제한 시간을 1초로 줄여, 끝나지 않는 작업이 실패(124)로 남는지 본다. 기록은 알림이 오기 전에 바로 지운다
+        expect("FR-13", s, "끝나지 않는 예약 작업은 제한 시간 뒤 실패로 남음",
+               "f=/var/lib/opslab/textfile/job_test-limit.prom; OPSLAB_JOB_LIMIT=1 timeout 5 opslab-job test-limit sleep 20; echo $?; grep -oE 'exit_code.* 124$' $f; rm -f $f",
+               '124\nexit_code{task="test-limit"} 124')
     expect("FR-13", "ops", "오늘 받은 백업이 서버마다 있음",
            "for s in ops web app db; do export RESTIC_PASSWORD=$(< /srv/ops/secrets/restic_$s); "
            "runuser -u restserver -- restic --no-cache -q -r /srv/ops/backup/$s snapshots --json 2>/dev/null | python3 -c \"import json,sys,time;print('$s',*sorted({t for x in json.load(sys.stdin) if x['time'][:10]>=time.strftime('%Y-%m-%d',time.gmtime(time.time()-86400)) for t in x['tags']}))\"; done",
