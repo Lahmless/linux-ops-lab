@@ -76,8 +76,10 @@ def main():
     record("FR-19", "-", "업데이트하는 동안 페이지가 멈춘 시간(초)", None not in gaps, f"{len(gaps)}번 {gaps}")
     for s in SERVERS:
         record("FR-19", s, "최신 버전으로 올라감", versions(s) == latest[s], versions(s))
-        _, left = sh(s, "grep -lE ' /usr/.*(ssl|crypto|expat).*\\(deleted\\)$' /proc/[0-9]*/maps 2>/dev/null | wc -l")
-        record("FR-19", s, "옛 라이브러리를 쓰는 프로그램이 없음", left == "0", left)
+        # 사람이나 시험이 연 접속은 빼고 서비스와 systemd 자신(PID 1)만 본다
+        _, left = sh(s, "for m in $(grep -lE ' /usr/.*(ssl|crypto|expat).*\\(deleted\\)$' /proc/[0-9]*/maps 2>/dev/null); do p=${m%/maps}; "
+                        "{ [ $p = /proc/1 ] || grep -q system.slice $p/cgroup; } && cat $p/comm; done | sort | uniq -c | xargs")
+        record("FR-19", s, "옛 라이브러리를 쓰는 서비스가 없음", left == "", left)
 
     # 2. web에서 실패하는 경우. nginx 설정을 망가뜨려 두면 켜져 있는 동안은 멀쩡하다가 다시 시작할 때 실패한다
     together([(downgrade, s) for s in SERVERS], 4)

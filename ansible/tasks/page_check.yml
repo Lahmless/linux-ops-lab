@@ -4,9 +4,11 @@
   changed_when: false
 
 - name: 점검용 페이지가 정상인지
-  ansible.builtin.uri: {url: "https://web/", ca_path: /etc/opslab/ca.crt, return_content: true}
+  ansible.builtin.uri: {url: "https://web/", ca_path: /etc/opslab/ca.crt, return_content: true, timeout: 5}
   register: page
   until: page.status == 200 and '정상' in page.content
   retries: 10
   delay: 2
   delegate_to: ops
+  # 접속 주소를 inventory_hostname으로 정하므로, 맡길 때는 ops의 주소를 직접 준다. 안 주면 지금 서버에서 실행된다
+  vars: {ansible_host: "{{ access_servers.ops }}"}

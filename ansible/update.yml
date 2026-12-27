@@ -26,9 +26,15 @@
         # 지워진 라이브러리나 실행 파일을 붙잡고 있는 프로세스의 서비스 이름
         grep -lE ' /usr/.*\(deleted\)$' /proc/[0-9]*/maps 2>/dev/null | cut -d/ -f3 | while read -r p; do
           sed -nE 's#.*/([^/]+\.service)$#\1#p' /proc/$p/cgroup 2>/dev/null
-        done | sort -u | grep -vE '^(user@|dbus|systemd-)' || true
+        done | sort -u | grep -vE '^(user@|dbus|systemd-logind)' || true
       register: stale
       changed_when: false
+
+    # PID 1은 서비스가 아니라 다시 시작할 수 없다. 켜진 서비스를 그대로 둔 채 새 프로그램으로 갈아 끼운다
+    - name: systemd 자신도 새 라이브러리로
+      ansible.builtin.shell: "if grep -qE ' /usr/.*\\(deleted\\)$' /proc/1/maps; then systemctl daemon-reexec; echo 갈아 끼움; fi"
+      register: reexec
+      changed_when: reexec.stdout != ''
 
     - name: 그 서비스 다시 시작
       ansible.builtin.systemd_service: {name: "{{ item }}", state: restarted}
