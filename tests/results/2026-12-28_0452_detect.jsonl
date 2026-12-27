@@ -2,7 +2,7 @@
 {"id": "D-02", "server": "web", "title": "인증서 개인 키를 누구나 읽음 → C-04", "pass": true, "detail": "실패한 시험: C-04"}
 {"id": "D-03", "server": "db", "title": "DB 백업 예약을 끔 → C-05", "pass": true, "detail": "실패한 시험: C-05"}
 {"id": "D-04", "server": "app", "title": "표에 없는 포트를 여는 프로그램 → C-08", "pass": true, "detail": "실패한 시험: C-08"}
-{"id": "D-05", "server": "ops", "title": "Prometheus를 밖으로 엶 → C-09", "pass": true, "detail": "실패한 시험: C-02, C-08, C-09"}
+{"id": "D-05", "server": "ops", "title": "Prometheus를 밖으로 엶 → C-09", "pass": true, "detail": "실패한 시험: C-08, C-09"}
 {"id": "D-06", "server": "web", "title": "방화벽에 구멍 → N", "pass": true, "detail": "실패한 시험: N"}
 {"id": "D-07", "server": "db", "title": "필요한 방화벽 규칙이 빠짐 → N", "pass": true, "detail": "실패한 시험: N"}
 {"id": "D-08", "server": "web", "title": "root의 SSH 허용 → S-01", "pass": true, "detail": "실패한 시험: S-01"}
@@ -13,7 +13,7 @@
 {"id": "D-13", "server": "db", "title": "틀린 암호를 50번까지 허용 → S-04", "pass": true, "detail": "실패한 시험: S-04"}
 {"id": "D-14", "server": "web", "title": "목록에 없는 계정 → S-08", "pass": true, "detail": "실패한 시험: S-08"}
 {"id": "D-15", "server": "app", "title": "새 SUID 파일 → S-13", "pass": true, "detail": "실패한 시험: S-13"}
-{"id": "D-16", "server": "db", "title": "누구나 쓸 수 있는 파일 → S-14", "pass": true, "detail": "실패한 시험: FR-09, S-14, S-24"}
+{"id": "D-16", "server": "db", "title": "누구나 쓸 수 있는 파일 → S-14", "pass": true, "detail": "실패한 시험: S-14"}
 {"id": "D-17", "server": "web", "title": "su를 아무나 사용 → S-10", "pass": true, "detail": "실패한 시험: S-10"}
 {"id": "D-18", "server": "app", "title": "접속 유지 시간 제한을 없앰 → S-11", "pass": true, "detail": "실패한 시험: S-11"}
 {"id": "D-19", "server": "web", "title": "웹 서버 버전 노출 → S-24", "pass": true, "detail": "실패한 시험: S-24"}
@@ -22,11 +22,12 @@
 {"id": "D-22", "server": "app", "title": "운영자에게 모든 sudo → P-03", "pass": true, "detail": "실패한 시험: P-03, P-07"}
 {"id": "D-23", "server": "ops", "title": "조회자가 로그를 고칠 수 있음 → P-07", "pass": true, "detail": "실패한 시험: P-07"}
 {"id": "D-24", "server": "web", "title": "로그를 보내지 않음 → FR-11", "pass": true, "detail": "실패한 시험: FR-11"}
-{"id": "D-25", "server": "ops", "title": "접속 기록을 9일만 보관 → FR-12", "pass": true, "detail": "실패한 시험: FR-08, FR-12"}
-{"id": "D-26", "server": "ops", "title": "SSH 반복 실패를 막지 않음 → FR-08", "pass": true, "detail": "실패한 시험: FR-08"}
-{"id": "D-27", "server": "db", "title": "DB 지표가 끊김 → FR-16", "pass": true, "detail": "실패한 시험: FR-08, FR-11, FR-12, FR-16"}
+{"id": "D-25", "server": "ops", "title": "접속 기록을 9일만 보관 → FR-12", "pass": true, "detail": "실패한 시험: FR-08, FR-12, FR-16"}
+{"id": "D-26", "server": "ops", "title": "SSH 반복 실패를 막지 않음 → FR-08", "pass": true, "detail": "실패한 시험: FR-08, FR-16"}
+{"id": "D-27", "server": "db", "title": "DB 지표가 끊김 → FR-16", "pass": true, "detail": "실패한 시험: FR-08, FR-12, FR-16"}
 {"id": "D-28", "server": "ops", "title": "백업을 지울 수 있게 엶 → FR-15", "pass": true, "detail": "실패한 시험: FR-15"}
-{"id": "D-29", "server": "db", "title": "표의 내용이 빠진 백업 → FR-14", "pass": true, "detail": "실패한 시험: FR-13, FR-14"}
-{"id": "D-정리", "server": "db", "title": "정상 백업을 새로 받음", "pass": true, "detail": ""}
+{"id": "D-29", "server": "db", "title": "표의 내용이 빠진 백업 → FR-14", "pass": true, "detail": "실패한 시험: FR-14, FR-15"}
+{"id": "D-30", "server": "app", "title": "예약 작업의 제한 시간을 없앰 → FR-13", "pass": true, "detail": "실패한 시험: FR-13"}
+{"id": "D-정리", "server": "db", "title": "지워지거나 망가진 백업을 새로 받음", "pass": true, "detail": ""}
 {"id": "D-정리", "server": "ops", "title": "복원 확인이 다시 성공", "pass": true, "detail": ""}
 {"id": "D-정리", "server": "ops", "title": "네 서버 모두 코드와 다른 항목 0개", "pass": true, "detail": "opslab_drift_items{target=\"app\"} 0\nopslab_drift_items{target=\"db\"} 0\nopslab_drift_items{target=\"ops\"} 0\nopslab_drift_items{target=\"web\"} 0"}

@@ -21,7 +21,7 @@ def add(name, ok, text):
 def ask(query):
     url = "http://127.0.0.1:9090/api/v1/query?" + urllib.parse.urlencode({"query": query})
     found = json.load(urllib.request.urlopen(url, timeout=10))["data"]["result"]
-    return {" ".join(r["metric"].get(k, "") for k in ("server", "task")).strip(): float(r["value"][1]) for r in found}
+    return {" ".join(r["metric"].get(k, "") for k in (("target",) if "target" in r["metric"] else ("server", "task"))).strip(): float(r["value"][1]) for r in found}
 
 
 def ages(tasks, limit_hours, name):
@@ -47,7 +47,12 @@ def main():
 
     disk = ask("max by (server) (1 - node_filesystem_avail_bytes / node_filesystem_size_bytes)")
     add("디스크", len(disk) == 4 and max(disk.values()) < 0.7, ", ".join(f"{k} {v:.0%}" for k, v in sorted(disk.items())))
-    memory = ask("opslab_memory_used_bytes / opslab_memory_limit_bytes")
+    # 파일 캐시는 모자라면 바로 비워지므로 빼고, 프로그램과 커널이 붙잡은 것만 센다
+    memory = {}
+    for server in SERVERS:
+        _, out = sh(server, "cd /sys/fs/cgroup; awk '/^(anon|kernel|shmem) / {n += $2} END {print n}' memory.stat; cat memory.max")
+        used, limit = map(int, out.split())
+        memory[server] = used / limit
     add("메모리", len(memory) == 4 and max(memory.values()) < 0.9, ", ".join(f"{k} {v:.0%}" for k, v in sorted(memory.items())))
     ages("backup-etc|backup-db-full", 26, "매일 백업")
     ages("backup-db-binlog", 1.25, "변경 기록 백업")
