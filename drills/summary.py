@@ -44,9 +44,9 @@ def main():
         for line in source:
             row = json.loads(line)
             rows[row["drill"], row["round"]] = row  # 다시 한 회차는 마지막 것을 쓴다
-    print("| 번호 | 알림까지 1·2·3회 | 대표 | 목표 | 되살리기까지 1·2·3회 | 대표 | 목표 |\n| --- | --- | --- | --- | --- | --- | --- |")
+    print("| 번호 | 알림까지 1·2·3회 | 대표 | 시간 목표 | 되살리기까지 1·2·3회 | 대표 | 시간 목표 |\n| --- | --- | --- | --- | --- | --- | --- |")
     for drill, (detect, heal) in GOAL.items():
-        found = [rows[k] for k in sorted(rows) if k[0] == drill]
+        found = [rows[k] for k in sorted(rows) if k[0] == drill and k[1] <= 3]  # 4회차부터는 고친 뒤 확인한 것
         if not found:
             continue
         cells = [drill]
