@@ -84,6 +84,14 @@ LEAK = r"""sed -i 's/^def record():/KEPT = []\n\n\ndef record():/; s/^    now = 
 FILL = r"""head -c 146800640 /dev/zero > /var/log/debug-app.log
 nohup bash -c 'while head -c 262144 /dev/zero >> /var/log/debug-app.log; do sleep 0.5; done' >/dev/null 2>&1 &
 echo $! > /run/opslab-fill.pid"""
+# 인증 기관 키로 어제 끝난 인증서를 만들어 web에 넣는다. 원래 인증서 파일은 배포가 다시 만든다
+EXPIRED = """set -e; t=$(mktemp -d /root/expired.XXXX); cd $t
+openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -subj /CN=web -keyout k -out r 2>/dev/null
+printf 'subjectAltName=DNS:web,DNS:localhost,IP:127.0.0.1\\n' > e
+openssl x509 -req -in r -CA /srv/ops/pki/ca.crt -CAkey /srv/ops/pki/ca.key -extfile e -not_before $(date -u -d '-10 days' +%Y%m%d%H%M%SZ) -not_after $(date -u -d '-1 day' +%Y%m%d%H%M%SZ) -out c 2>/dev/null
+S="ssh -i /srv/ops/ssh/deploy -o UserKnownHostsFile=/srv/ops/ssh/known_hosts deploy@web"
+$S "sudo tee /etc/opslab/tls.crt >/dev/null" < c; $S "sudo tee /etc/opslab/tls.key >/dev/null" < k
+$S sudo systemctl reload nginx; cd /; rm -r $t"""
 DRILLS = {
     "DR-01": {"server": "app", "alert": "A-01", "fault": "pkill -9 -f /opt/opslab-app/app.py",
               "look": [("app", "journalctl -u opslab-app -n 6 --no-pager -o short-iso | cut -c1-160")], "fix": None},
@@ -124,6 +132,16 @@ DRILLS = {
               "look": [("db", "systemctl is-enabled opslab-backup-db-full.timer; systemctl list-timers 'opslab-*' --all --no-pager | grep -c db-full; journalctl -u opslab-backup-db-full -n 2 --no-pager -o short-iso | cut -c1-120")],
               "fix": ("db", "systemctl enable -q --now opslab-backup-db-full.timer && systemctl start opslab-backup-db-full"),
               "ok": lambda: sh("db", "systemctl is-active -q opslab-backup-db-full.timer")[0] == 0 and not prom('time() - opslab_job_last_success_timestamp_seconds{task="backup-db-full"} > 3600')},
+    # 요구사항의 10가지와 별도로 확인하는 것
+    "E-01": {"server": "web", "alert": "A-02", "title": "이미 만료된 인증서",
+             "fault_on": "ops", "fault": EXPIRED,
+             "look": [("ops", f"{PAGE} -o /dev/null -S 2>&1 | head -1; echo | openssl s_client -connect web:443 2>/dev/null | openssl x509 -noout -enddate")],
+             "fix": ("ops", f"{DEPLOY} --tags tls")},
+    "E-02": {"server": "db", "alert": "A-08", "title": "백업 보관소가 꺼져 백업이 실패",
+             "fault_on": "ops", "fault": "systemctl stop opslab-rest-server; ssh -i /srv/ops/ssh/deploy -o UserKnownHostsFile=/srv/ops/ssh/known_hosts deploy@db sudo systemctl start opslab-backup-etc; true",
+             "look": [("db", "systemctl is-failed opslab-backup-etc; journalctl -u opslab-backup-etc -n 12 --no-pager -o cat | grep -iE 'refused|error|fatal|unable' | tail -2 | cut -c1-200"), ("ops", "systemctl is-active opslab-rest-server")],
+             "fix": ("ops", "systemctl start opslab-rest-server; ssh -i /srv/ops/ssh/deploy -o UserKnownHostsFile=/srv/ops/ssh/known_hosts deploy@db sudo systemctl start opslab-backup-etc"),
+             "ok": lambda: sh("db", "! systemctl is-failed -q opslab-backup-etc")[0] == 0},
 }
 
 
