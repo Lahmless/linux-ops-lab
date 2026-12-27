@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+[Unit]
+Description=점검용 페이지
+# 1분에 5번 넘게 죽으면 더 살리지 않고 실패로 남긴다
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+User=opsapp
+ExecStart=/usr/bin/python3 -B /opt/opslab-app/app.py
+Restart=always
+RestartSec=2
+MemoryMax=256M
+MemorySwapMax=0
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

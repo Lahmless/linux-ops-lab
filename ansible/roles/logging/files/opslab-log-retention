@@ -1,0 +1,8 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 어제까지의 로그를 압축하고 보관 기간이 지난 것만 지운다(일반 90일, 접속 기록 1년).
+set -Eeuo pipefail
+base=${1:-/srv/ops/logs}; today=$(date +%F)
+find "$base" -type f -name '*.log' ! -name "$today.log" -mmin +10 -exec gzip -f {} +
+find "$base/general" -type f -name '*.log.gz' -mtime +90 -delete
+find "$base/access" -type f -name '*.log.gz' -mtime +365 -delete

@@ -1,0 +1,36 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# DB, 표, 계정, 권한이 정한 것과 같은지 확인(check)하고 맞춘다(apply). root만 읽을 수 있다.
+set -Eeuo pipefail
+{% set app_password = lookup('password', '/srv/ops/secrets/db_app length=32 chars=ascii_letters,digits') %}
+app="'opsapp'@'{{ access_servers.app }}'"; exporter="'mysqld_exporter'@'localhost'"
+sql() { mariadb -N -B; }
+wanted_accounts=$(printf '%s\n' "mariadb.sys@localhost" "mysql@localhost" "mysqld_exporter@localhost" "opsapp@{{ access_servers.app }}" "root@localhost" | sort)
+case $1 in
+  check)
+    [ "$(sql <<< "SELECT CONCAT(user,'@',host) FROM mysql.global_priv" | sort)" = "$wanted_accounts" ]
+    [ "$(sql <<< "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='opslab' AND table_name='checks'")" = 1 ]
+    [ "$(sql <<< "SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name='test'")" = 0 ]
+    [ "$(sql <<< "SELECT JSON_VALUE(priv,'$.authentication_string')=PASSWORD('{{ app_password }}') FROM mysql.global_priv WHERE user='opsapp'")" = 1 ]
+    [ "$(sql <<< "SELECT GROUP_CONCAT(privilege_type ORDER BY 1) FROM information_schema.schema_privileges WHERE grantee=\"$app\"")" = INSERT,SELECT ]
+    [ "$(sql <<< "SELECT GROUP_CONCAT(privilege_type ORDER BY 1) FROM information_schema.user_privileges WHERE grantee=\"$app\"")" = USAGE ]
+    [ "$(sql <<< "SELECT COUNT(*) FROM information_schema.user_privileges WHERE grantee=\"$exporter\" AND privilege_type IN ('PROCESS','BINLOG MONITOR','SLAVE MONITOR')")" = 3 ] ;;
+  apply)
+    sql <<SQL
+CREATE DATABASE IF NOT EXISTS opslab CHARACTER SET utf8mb4;
+CREATE TABLE IF NOT EXISTS opslab.checks (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  checked_at DATETIME(3) NOT NULL COMMENT '점검용 페이지를 연 시각',
+  KEY (checked_at)
+) ENGINE=InnoDB COMMENT='점검 기록';
+CREATE OR REPLACE USER $app IDENTIFIED BY '{{ app_password }}';
+GRANT SELECT, INSERT ON opslab.* TO $app;
+CREATE OR REPLACE USER $exporter IDENTIFIED VIA unix_socket WITH MAX_USER_CONNECTIONS 3;
+GRANT PROCESS, BINLOG MONITOR, SLAVE MONITOR ON *.* TO $exporter;
+DROP DATABASE IF EXISTS test;
+SQL
+    # 이름 없는 계정, 원격 root처럼 목록에 없는 계정은 지운다
+    sql <<< "SELECT CONCAT(QUOTE(user),'@',QUOTE(host)), CONCAT(user,'@',host) FROM mysql.global_priv" | while IFS=$'\t' read -r quoted plain; do
+      grep -qxF -- "$plain" <<< "$wanted_accounts" || echo "DROP USER $quoted;"
+    done | sql ;;
+esac

@@ -1,0 +1,76 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 모은 로그 폴더(ops)
+  ansible.builtin.file: {path: "{{ item }}", state: directory, owner: root, group: opslab-log, mode: "2750"}
+  loop: [/srv/ops/logs, /srv/ops/logs/general, /srv/ops/logs/access]
+  when: inventory_hostname == 'ops'
+
+- name: 주소로 서버 이름을 찾는 표(ops)
+  ansible.builtin.copy:
+    dest: /etc/opslab/servers.json
+    mode: "0644"
+    content: |
+      {"version": 1, "nomatch": "unknown", "type": "string", "table": [
+      {% for name, address in access_servers.items() %}
+        {"index": "{{ address }}", "value": "{{ name }}"}{{ '' if loop.last else ',' }}
+      {% endfor %}
+      ]}
+  notify: rsyslog 다시 시작
+  when: inventory_hostname == 'ops'
+
+- name: rsyslog 설정
+  ansible.builtin.template: {src: rsyslog.conf.j2, dest: /etc/rsyslog.conf, mode: "0644", validate: "rsyslogd -N1 -f %s"}
+  notify: rsyslog 다시 시작
+
+- name: rsyslog 서비스
+  ansible.builtin.systemd_service: {name: rsyslog, enabled: true, state: started}
+
+- name: 로그 나누기 설정
+  ansible.builtin.copy: {src: logrotate.conf, dest: /etc/logrotate.conf, mode: "0644"}
+
+- name: rsyslog 파일 나누기
+  ansible.builtin.copy:
+    dest: /etc/logrotate.d/rsyslog
+    mode: "0644"
+    content: |
+      /var/log/messages /var/log/secure /var/log/cron /var/log/maillog {
+          missingok
+          sharedscripts
+          postrotate
+              /usr/bin/systemctl -s HUP kill rsyslog.service >/dev/null 2>&1 || true
+          endscript
+      }
+
+- name: 예약 설정 폴더
+  ansible.builtin.file: {path: /etc/systemd/system/logrotate.timer.d, state: directory, mode: "0755"}
+
+- name: 로그 크기를 한 시간마다 확인
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/logrotate.timer.d/opslab.conf
+    mode: "0644"
+    content: |
+      [Timer]
+      OnCalendar=
+      OnCalendar=hourly
+      AccuracySec=1m
+      RandomizedDelaySec=0
+  register: rotate_timer
+
+- name: logrotate 예약 켜기
+  ansible.builtin.systemd_service:
+    name: logrotate.timer
+    enabled: true
+    state: "{{ 'restarted' if rotate_timer is changed else 'started' }}"
+    daemon_reload: "{{ rotate_timer is changed }}"
+
+- name: 모은 로그의 압축과 보관 기간(ops)
+  ansible.builtin.copy: {src: opslab-log-retention, dest: /usr/local/sbin/opslab-log-retention, mode: "0755"}
+  when: inventory_hostname == 'ops'
+
+- name: 보관 기간 예약 작업(ops)
+  ansible.builtin.include_role: {name: timer}
+  vars:
+    timer_name: opslab-log-retention
+    timer_description: 모은 로그 압축과 보관 기간 정리
+    timer_calendar: "*-*-* 00:20:00"
+    timer_command: /usr/local/sbin/opslab-job log-retention /usr/local/sbin/opslab-log-retention
+  when: inventory_hostname == 'ops'

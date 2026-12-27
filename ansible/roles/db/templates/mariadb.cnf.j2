@@ -1,0 +1,16 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+[mysqld]
+bind-address = 0.0.0.0
+skip-name-resolve
+character-set-server = utf8mb4
+innodb_buffer_pool_size = 256M
+max_connections = 60
+# 로그는 파일 대신 journald를 거쳐 ops로 보낸다
+skip-log-error
+# 변경 기록. 저장이 끝난 데이터는 전원이 끊겨도 잃지 않게 매번 디스크에 쓴다
+server_id = 13
+log_bin = /var/lib/mysql/binlog
+binlog_format = ROW
+expire_logs_days = 8
+sync_binlog = 1
+innodb_flush_log_at_trx_commit = 1

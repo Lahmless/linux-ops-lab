@@ -1,0 +1,43 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+global(
+  workDirectory="/var/lib/rsyslog"
+  defaultNetstreamDriver="ossl"
+  defaultNetstreamDriverCAFile="/etc/opslab/ca.crt"
+{% if inventory_hostname == 'ops' %}
+  defaultNetstreamDriverCertFile="/etc/opslab/tls.crt"
+  defaultNetstreamDriverKeyFile="/etc/opslab/tls.key"
+{% endif %}
+)
+module(load="builtin:omfile" template="RSYSLOG_FileFormat")
+module(load="imjournal" StateFile="imjournal.state")
+
+{% if inventory_hostname == 'ops' %}
+# 보낸 쪽이 적은 이름은 바꿀 수 있으므로, 접속해 온 주소로 서버를 가린다
+lookup_table(name="servers" file="/etc/opslab/servers.json")
+template(name="general" type="string" string="/srv/ops/logs/general/%$.server%/%$year%-%$month%-%$day%.log")
+template(name="access" type="string" string="/srv/ops/logs/access/%$.server%/%$year%-%$month%-%$day%.log")
+ruleset(name="collect") {
+  if $fromhost-ip == "127.0.0.1" then set $.server = "ops";
+  else set $.server = lookup("servers", $fromhost-ip);
+  # authpriv에는 SSH 접속과 sudo 기록이 들어온다
+  if $syslogfacility-text == "authpriv" then {
+    action(type="omfile" dynaFile="access" fileOwner="root" fileGroup="opslab-log" fileCreateMode="0640" dirOwner="root" dirGroup="opslab-log" dirCreateMode="0750")
+  } else {
+    action(type="omfile" dynaFile="general" fileOwner="root" fileGroup="opslab-log" fileCreateMode="0640" dirOwner="root" dirGroup="opslab-log" dirCreateMode="0750")
+  }
+}
+module(load="imtcp" StreamDriver.Name="ossl" StreamDriver.Mode="1" StreamDriver.AuthMode="anon")
+input(type="imtcp" port="6514" ruleset="collect")
+call collect
+{% else %}
+# ops가 멈춰 있으면 볼륨에 쌓아 두었다가 다시 보낸다(100MB까지)
+action(type="omfwd" target="{{ access_servers.ops }}" port="6514" protocol="tcp"
+  StreamDriver="ossl" StreamDriverMode="1" StreamDriverAuthMode="x509/name" StreamDriverPermittedPeers="ops"
+  action.resumeRetryCount="-1" action.resumeInterval="10"
+  queue.type="LinkedList" queue.filename="to_ops" queue.maxDiskSpace="100m" queue.saveOnShutdown="on")
+{% endif %}
+
+*.info;mail.none;authpriv.none;cron.none  /var/log/messages
+authpriv.*                                /var/log/secure
+cron.*                                    /var/log/cron
+mail.*                                    /var/log/maillog

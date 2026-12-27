@@ -1,0 +1,22 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: nginx 설치
+  ansible.builtin.dnf: {name: nginx, install_weak_deps: false}
+
+- name: nginx 설정
+  ansible.builtin.template: {src: nginx.conf.j2, dest: /etc/nginx/nginx.conf, mode: "0644", validate: "nginx -t -c %s"}
+  notify: nginx 다시 읽기
+
+- name: nginx 추가 설정 폴더
+  ansible.builtin.file: {path: /etc/systemd/system/nginx.service.d, state: directory, mode: "0755"}
+
+- name: nginx가 강제로 종료돼도 자동으로 다시 시작(Rocky 기본 설정에는 없음)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/nginx.service.d/restart.conf
+    mode: "0644"
+    content: |
+      [Service]
+      Restart=on-failure
+      RestartSec=1
+
+- name: nginx 서비스
+  ansible.builtin.systemd_service: {name: nginx, enabled: true, state: started, daemon_reload: true}

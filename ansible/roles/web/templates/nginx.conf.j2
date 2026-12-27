@@ -1,0 +1,39 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+user nginx;
+worker_processes 2;
+pid /run/nginx.pid;
+# 로그는 파일로 두지 않고 journald를 거쳐 ops로 보낸다
+error_log syslog:server=unix:/dev/log,nohostname warn;
+events { worker_connections 512; }
+
+http {
+  include /etc/nginx/mime.types;
+  default_type application/octet-stream;
+  access_log syslog:server=unix:/dev/log,nohostname combined;
+  server_tokens off;
+  autoindex off;
+  keepalive_timeout 30;
+
+  ssl_certificate /etc/opslab/tls.crt;
+  ssl_certificate_key /etc/opslab/tls.key;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_session_cache shared:tls:2m;
+
+  # HTTP는 HTTPS로 넘기기만 한다
+  server {
+    listen 80 default_server;
+    return 301 https://$host$request_uri;
+  }
+  server {
+    listen 443 ssl default_server;
+    add_header Strict-Transport-Security "max-age=86400" always;
+    add_header X-Content-Type-Options nosniff always;
+    location / {
+      proxy_pass http://{{ access_servers.app }}:8080;
+      proxy_set_header Host $host;
+      proxy_set_header X-Forwarded-For $remote_addr;
+      proxy_connect_timeout 3s;
+      proxy_read_timeout 10s;
+    }
+  }
+}

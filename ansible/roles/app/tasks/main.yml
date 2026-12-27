@@ -1,0 +1,34 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: Python용 MariaDB 드라이버
+  ansible.builtin.dnf: {name: python3-PyMySQL, install_weak_deps: false}
+
+- name: 실행 전용 계정
+  ansible.builtin.user: {name: opsapp, uid: 910, system: true, shell: /sbin/nologin, home: /opt/opslab-app, create_home: false}
+
+- name: 프로그램 폴더
+  ansible.builtin.file: {path: /opt/opslab-app, state: directory, mode: "0755"}
+
+- name: 점검용 페이지 프로그램
+  ansible.builtin.copy: {src: app.py, dest: /opt/opslab-app/app.py, mode: "0644"}
+  notify: 점검용 페이지 다시 시작
+
+- name: DB 접속 정보
+  ansible.builtin.copy:
+    dest: /etc/opslab/app.ini
+    group: opsapp
+    mode: "0640"
+    content: |
+      [db]
+      host = {{ access_servers.db }}
+      user = opsapp
+      password = {{ lookup('password', '/srv/ops/secrets/db_app length=32 chars=ascii_letters,digits') }}
+      database = opslab
+  diff: false
+  notify: 점검용 페이지 다시 시작
+
+- name: 서비스 파일
+  ansible.builtin.copy: {src: opslab-app.service, dest: /etc/systemd/system/opslab-app.service, mode: "0644"}
+  notify: 점검용 페이지 다시 시작
+
+- name: 점검용 페이지 서비스
+  ansible.builtin.systemd_service: {name: opslab-app, enabled: true, state: started, daemon_reload: true}
