@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 서비스 이름, 실행 계정, 명령. 서버 안에서만 쓰는 것은 127.0.0.1에만 연다.
+node_exporter: >-
+  /usr/local/bin/node_exporter --web.listen-address={{ '127.0.0.1' if inventory_hostname == 'ops' else '0.0.0.0' }}:9100
+  --collector.disable-defaults --collector.filesystem --collector.textfile --collector.systemd
+  --collector.textfile.directory=/var/lib/opslab/textfile
+  --collector.systemd.enable-restarts-metrics
+  "--collector.systemd.unit-include=^(opslab-.+|nginx|mariadb|rsyslog|sshd|firewalld|grafana-server|prometheus|alertmanager)\\.service$"
+  "--collector.filesystem.mount-points-include=^(/|/var/log|/srv/ops|/var/lib/mysql|/var/lib/rsyslog)$"
+  "--collector.filesystem.fs-types-exclude=^(proc|sysfs|cgroup2|devpts|mqueue)$"
+monitoring_services:
+  common:
+    - {name: node_exporter, uid: 916, what: 서버 지표, exec: "{{ node_exporter }}"}
+  db:
+    - {name: mysqld_exporter, uid: 917, what: DB 지표, exec: "/usr/local/bin/mysqld_exporter --web.listen-address=0.0.0.0:9104 --config.my-cnf=/etc/opslab/mysqld_exporter.cnf"}
+  ops:
+    - {name: mailpit, uid: 915, what: 시험용 메일함, dir: true, exec: "/usr/local/bin/mailpit --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025 --database /srv/ops/mailpit/mail.db --disable-version-check"}
+    - {name: blackbox_exporter, uid: 914, what: 웹 응답과 인증서 확인, exec: "/usr/local/bin/blackbox_exporter --web.listen-address=127.0.0.1:9115 --config.file=/etc/opslab/blackbox.yml"}
+    - {name: alertmanager, uid: 913, what: 알림 보내기, dir: true, exec: "/usr/local/bin/alertmanager --web.listen-address=127.0.0.1:9093 --cluster.listen-address= --storage.path=/srv/ops/alertmanager --config.file=/etc/opslab/alertmanager.yml"}
+    - {name: prometheus, uid: 912, what: 지표 수집과 알림 규칙, dir: true, exec: "/usr/local/bin/prometheus --web.listen-address=127.0.0.1:9090 --storage.tsdb.path=/srv/ops/prometheus --storage.tsdb.retention.time=30d --storage.tsdb.retention.size=2GB --config.file=/etc/opslab/prometheus.yml"}

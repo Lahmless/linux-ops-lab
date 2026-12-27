@@ -1,0 +1,17 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 컨테이너 안의 free나 /proc은 Docker 전체의 값을 보여 준다. 이 서버의 한도와 사용량은 cgroup에서 읽는다.
+set -uo pipefail
+out=/var/lib/opslab/textfile/cgroup.prom; cg=/sys/fs/cgroup
+boot=$(stat -c %Y /proc/1)
+while :; do
+  {
+    # 다시 읽을 수 있는 파일 캐시는 빼고 센다
+    echo "opslab_memory_used_bytes $(( $(< $cg/memory.current) - $(sed -n 's/^inactive_file //p' $cg/memory.stat) ))"
+    echo "opslab_memory_limit_bytes $(< $cg/memory.max)"
+    echo "opslab_memory_oom_kills_total $(sed -n 's/^oom_kill //p' $cg/memory.events)"
+    echo "opslab_cpu_usage_seconds_total $(sed -n 's/^usage_usec //p' $cg/cpu.stat | awk '{printf "%.3f", $1 / 1000000}')"
+    echo "opslab_boot_time_seconds $boot"
+  } > $out.tmp && chmod 644 $out.tmp && mv $out.tmp $out
+  sleep 15
+done

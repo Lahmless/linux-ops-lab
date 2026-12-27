@@ -1,0 +1,16 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# ansible-playbook --check로 실제 설정과 비교해 서버마다 달라진 항목 수를 지표로 남긴다.
+set -Eeuo pipefail
+out=/var/lib/opslab/textfile/drift.prom
+report=$(ANSIBLE_NOCOLOR=1 bash /srv/repo/ansible/deploy.sh --check)
+# 설정이 다를 때 뒤따르는 "다시 시작" 처리(HANDLER)는 세지 않는다
+awk -v out="$out.tmp" '
+  /^TASK/ { sub(/ \*+$/, ""); task = $0 }
+  /^RUNNING HANDLER/ { task = "" }
+  /^changed:/ && task { gsub(/[^a-z]/, "", $2); count[$2]++; print $2 ": " task, $3, $4 }
+  /^PLAY RECAP/ { recap = 1; next }
+  recap && / ok=/ { printf "opslab_drift_items{target=\"%s\"} %d\n", $1, count[$1] > out }
+' <<< "$report"
+[ -s $out.tmp ]
+chmod 644 $out.tmp; mv $out.tmp $out

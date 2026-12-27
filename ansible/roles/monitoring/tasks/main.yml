@@ -1,0 +1,69 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 서버마다 자기 한도의 사용량을 읽는 스크립트
+  ansible.builtin.copy: {src: opslab-cgroup-metrics, dest: /usr/local/sbin/opslab-cgroup-metrics, mode: "0755"}
+  notify: 사용량 지표 다시 시작
+
+- name: 사용량 지표 서비스
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/opslab-cgroup-metrics.service
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=서버별 메모리와 CPU 지표
+      [Service]
+      ExecStart=/usr/local/sbin/opslab-cgroup-metrics
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+  notify: 사용량 지표 다시 시작
+
+- name: 사용량 지표 켜기
+  ansible.builtin.systemd_service: {name: opslab-cgroup-metrics, enabled: true, state: started, daemon_reload: true}
+
+- name: DB 지표 접속 정보(암호 없이 유닉스 소켓으로만 접속)
+  ansible.builtin.copy:
+    dest: /etc/opslab/mysqld_exporter.cnf
+    mode: "0644"
+    content: |
+      [client]
+      user = mysqld_exporter
+      socket = /var/lib/mysql/mysql.sock
+  when: inventory_hostname == 'db'
+
+- name: 모니터링 설정(ops)
+  ansible.builtin.include_tasks: config.yml
+  when: inventory_hostname == 'ops'
+
+- name: 서비스 전용 계정
+  ansible.builtin.user: {name: "{{ item.name }}", uid: "{{ item.uid }}", system: true, shell: /sbin/nologin, home: /, create_home: false}
+  loop: "{{ monitoring_services.common + monitoring_services[inventory_hostname] | default([]) }}"
+  loop_control: {label: "{{ item.name }}"}
+
+- name: 데이터 폴더(ops)
+  ansible.builtin.file: {path: "/srv/ops/{{ item.name }}", state: directory, owner: "{{ item.name }}", group: "{{ item.name }}", mode: "0750"}
+  loop: "{{ monitoring_services[inventory_hostname] | default([]) | selectattr('dir', 'defined') | list }}"
+  loop_control: {label: "{{ item.name }}"}
+
+- name: 서비스 파일
+  ansible.builtin.template: {src: service.j2, dest: "/etc/systemd/system/{{ item.name }}.service", mode: "0644"}
+  loop: "{{ monitoring_services.common + monitoring_services[inventory_hostname] | default([]) }}"
+  loop_control: {label: "{{ item.name }}"}
+  register: unit_files
+
+- name: 서비스 켜기
+  ansible.builtin.systemd_service:
+    name: "{{ item.item.name }}"
+    enabled: true
+    state: "{{ 'restarted' if item is changed else 'started' }}"
+    daemon_reload: "{{ item is changed }}"
+  loop: "{{ unit_files.results }}"
+  loop_control: {label: "{{ item.item.name }}"}
+
+- name: Grafana(ops)
+  ansible.builtin.include_tasks: grafana.yml
+  when: inventory_hostname == 'ops'
+
+- name: 처음 구축했을 때의 SUID·SGID 파일 목록
+  ansible.builtin.shell:
+    cmd: find / -xdev -type f -perm /6000 | sort > /var/lib/opslab/suid.baseline
+    creates: /var/lib/opslab/suid.baseline

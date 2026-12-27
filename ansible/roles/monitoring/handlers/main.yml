@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 사용량 지표 다시 시작
+  ansible.builtin.systemd_service: {name: opslab-cgroup-metrics, state: restarted, daemon_reload: true}
+- name: Prometheus 다시 읽기
+  ansible.builtin.systemd_service: {name: prometheus, state: reloaded}
+- name: Alertmanager 다시 읽기
+  ansible.builtin.systemd_service: {name: alertmanager, state: reloaded}
+- name: blackbox 다시 읽기
+  ansible.builtin.systemd_service: {name: blackbox_exporter, state: reloaded}
+- name: Grafana 다시 시작
+  ansible.builtin.systemd_service: {name: grafana-server, state: restarted, daemon_reload: true}

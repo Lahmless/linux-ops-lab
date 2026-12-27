@@ -1,0 +1,62 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: Grafana 설치
+  ansible.builtin.dnf: {name: grafana, install_weak_deps: false}
+
+- name: Grafana 계정에 인증서 읽기 권한
+  ansible.builtin.user: {name: grafana, groups: opslab-tls, append: true}
+  notify: Grafana 다시 시작
+
+- name: Grafana 설정
+  ansible.builtin.template: {src: "{{ item.from }}", dest: "{{ item.to }}", group: grafana, mode: "0640"}
+  diff: false
+  loop:
+    - {from: grafana.ini.j2, to: /etc/grafana/grafana.ini}
+    - {from: datasource.yml.j2, to: /etc/grafana/provisioning/datasources/opslab.yml}
+    - {from: dashboards.yml.j2, to: /etc/grafana/provisioning/dashboards/opslab.yml}
+    - {from: dashboard.json.j2, to: /etc/opslab/dashboard.json}
+  loop_control: {label: "{{ item.to }}"}
+  notify: Grafana 다시 시작
+
+- name: Grafana 추가 설정 폴더
+  ansible.builtin.file: {path: /etc/systemd/system/grafana-server.service.d, state: directory, mode: "0755"}
+
+# 시스템 호출을 제한하는 항목은 CAP_SYS_ADMIN이 있어야 켜진다. 이 컨테이너에는 주지 않으므로 끈다.
+# 전용 계정 실행, 권한 상승 금지, 파일 시스템 보호는 그대로 남는다.
+- name: 컨테이너에서 쓸 수 없는 보호 항목 끄기
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/grafana-server.service.d/container.conf
+    mode: "0644"
+    content: |
+      [Service]
+      LockPersonality=no
+      PrivateDevices=no
+      ProtectClock=no
+      ProtectHostname=no
+      ProtectKernelLogs=no
+      ProtectKernelModules=no
+      ProtectKernelTunables=no
+      RestrictAddressFamilies=
+      RestrictNamespaces=no
+      RestrictRealtime=no
+      RestrictSUIDSGID=no
+      SystemCallArchitectures=
+  notify: Grafana 다시 시작
+
+- name: Grafana 서비스
+  ansible.builtin.systemd_service: {name: grafana-server, enabled: true, state: started, daemon_reload: true}
+
+- name: 바로 적용
+  ansible.builtin.meta: flush_handlers
+
+- name: 화면만 볼 수 있는 계정 도구
+  ansible.builtin.template: {src: opslab-grafana-viewer.j2, dest: /usr/local/sbin/opslab-grafana-viewer, mode: "0700"}
+  diff: false
+
+- name: 화면만 볼 수 있는 계정
+  ensure_state: {test: opslab-grafana-viewer check, apply: opslab-grafana-viewer apply}
+
+- name: 화면 암호와 관리자의 sudo 암호를 PC로 가져갈 수 있게 준비
+  ansible.builtin.copy: {dest: "/srv/ops/secrets/pc/{{ item.to }}.txt", mode: "0600", content: "{{ lookup('file', '/srv/ops/secrets/' + item.from).split(' ')[0] }}\n"}
+  diff: false
+  no_log: true
+  loop: [{from: grafana_admin, to: grafana_admin}, {from: grafana_view01, to: grafana_view01}, {from: sudo_admin01, to: admin01_sudo}]

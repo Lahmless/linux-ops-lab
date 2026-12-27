@@ -1,0 +1,45 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 알림 규칙. 번호는 설계서 10장의 표와 같다.
+groups:
+  - name: opslab
+    rules:
+      - alert: A-01
+        expr: increase(node_systemd_service_restart_total[2m]) > 0
+        annotations: {summary: 서비스가 다시 시작됨, description: "{{ $labels.name }}이 죽어서 자동으로 다시 시작됐습니다."}
+      - alert: A-02
+        expr: probe_success{job=~"page|redirect"} == 0
+        for: 30s
+        annotations: {summary: 점검용 페이지 응답 없음, description: "{{ $labels.instance }} 확인이 30초 넘게 실패했습니다."}
+      - alert: A-03
+        expr: up{job="node"} == 0
+        for: 30s
+        annotations: {summary: 서버 응답 없음, description: "{{ $labels.server }}에서 30초 넘게 지표를 받지 못했습니다."}
+      - alert: A-04
+        expr: 1 - node_filesystem_avail_bytes / node_filesystem_size_bytes >= 0.8
+        annotations: {summary: 디스크 부족, description: "{{ $labels.mountpoint }} 사용률이 {{ $value | humanizePercentage }}입니다."}
+      - alert: A-05
+        expr: probe_ssl_earliest_cert_expiry - time() < 14 * 86400
+        annotations: {summary: 인증서 만료 임박, description: "{{ $labels.instance }} 인증서가 {{ $value | humanizeDuration }} 뒤에 끝납니다."}
+      - alert: A-06
+        expr: increase(opslab_memory_oom_kills_total[5m]) > 0
+        annotations: {summary: 메모리 부족으로 강제 종료, description: "{{ $labels.server }}에서 한도를 넘은 프로세스가 종료됐습니다."}
+      - alert: A-07
+        expr: time() - opslab_boot_time_seconds < 300
+        annotations: {summary: 서버가 다시 켜짐, description: "{{ $labels.server }}가 켜진 지 5분이 지나지 않았습니다."}
+      - alert: A-08
+        expr: opslab_job_last_exit_code != 0
+        annotations: {summary: 예약 작업 실패, description: "{{ $labels.task }} 작업이 오류로 끝났습니다(종료 코드 {{ $value }})."}
+      - alert: A-09
+        expr: time() - opslab_job_last_success_timestamp_seconds{task=~"backup-(etc|db-full)"} > 26 * 3600
+        annotations: &old {summary: 백업 성공 기록이 오래됨, description: "{{ $labels.task }}의 마지막 성공이 {{ $value | humanizeDuration }} 전입니다."}
+      - alert: A-09
+        expr: time() - opslab_job_last_success_timestamp_seconds{task="backup-db-binlog"} > 75 * 60
+        annotations: *old
+      # 성공 기록이 아예 없는 경우. 서버가 꺼져 있을 때는 A-03이 대신 알린다
+      - alert: A-09
+        expr: up{job="node", server="db"} == 1 unless on (server) opslab_job_last_success_timestamp_seconds{task="backup-db-full"}
+        for: 5m
+        annotations: {summary: 백업 성공 기록이 오래됨, description: DB 전체 백업이 성공한 기록이 없습니다.}
+      - alert: A-10
+        expr: opslab_drift_items > 0
+        annotations: {summary: 설정이 달라짐, description: "{{ $labels.target }}에서 코드와 다른 항목이 {{ $value }}개입니다."}

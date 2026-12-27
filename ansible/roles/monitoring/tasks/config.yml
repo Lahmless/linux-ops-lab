@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 알림 규칙
+  ansible.builtin.copy: {src: rules.yml, dest: /etc/opslab/rules.yml, mode: "0644", validate: "/usr/local/bin/promtool check rules %s"}
+  notify: Prometheus 다시 읽기
+
+- name: Prometheus 설정
+  ansible.builtin.template: {src: prometheus.yml.j2, dest: /etc/opslab/prometheus.yml, mode: "0644", validate: "/usr/local/bin/promtool check config %s"}
+  notify: Prometheus 다시 읽기
+
+- name: Alertmanager 설정
+  ansible.builtin.copy: {src: alertmanager.yml, dest: /etc/opslab/alertmanager.yml, mode: "0644", validate: "/usr/local/bin/amtool check-config %s"}
+  notify: Alertmanager 다시 읽기
+
+- name: 웹 응답 확인 설정
+  ansible.builtin.copy: {src: blackbox.yml, dest: /etc/opslab/blackbox.yml, mode: "0644", validate: "/usr/local/bin/blackbox_exporter --config.check --config.file=%s"}
+  notify: blackbox 다시 읽기
+
+- name: 설정이 달라졌는지 찾는 도구
+  ansible.builtin.copy: {src: opslab-drift, dest: /usr/local/sbin/opslab-drift, mode: "0755"}
+
+- name: 하루 한 번 설정 비교
+  ansible.builtin.include_role: {name: timer}
+  vars:
+    timer_name: opslab-drift
+    timer_description: 실제 설정이 코드와 다른 곳 찾기
+    timer_calendar: "*-*-* 05:00:00"
+    timer_command: /usr/local/sbin/opslab-job drift /usr/local/sbin/opslab-drift

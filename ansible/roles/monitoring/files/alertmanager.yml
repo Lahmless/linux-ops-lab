@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+global:
+  smtp_smarthost: 127.0.0.1:1025
+  smtp_from: opslab@ops.invalid
+  smtp_require_tls: false
+route:
+  receiver: mailbox
+  group_by: [alertname, server]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 24h
+# 서버가 응답하지 않으면 그 서버의 다른 알림은 숨긴다
+inhibit_rules:
+  - source_matchers: [alertname = "A-03"]
+    target_matchers: [alertname != "A-03"]
+    equal: [server]
+receivers:
+  - name: mailbox
+    email_configs:
+      - to: oncall@ops.invalid
+        send_resolved: true
+        headers:
+          Subject: '{{ if eq .Status "firing" }}[발생]{{ else }}[해소]{{ end }} {{ .CommonLabels.alertname }} {{ .CommonAnnotations.summary }} ({{ .CommonLabels.server }})'
+        html: ''
+        text: |
+          {{ range .Alerts }}{{ if eq .Status "firing" }}발생{{ else }}해소{{ end }}: {{ .Annotations.summary }}
+          서버: {{ .Labels.server }}
+          내용: {{ .Annotations.description }}
+          시작: {{ .StartsAt.Local.Format "2006-01-02 15:04:05" }}{{ if eq .Status "resolved" }}
+          끝: {{ .EndsAt.Local.Format "2006-01-02 15:04:05" }}{{ end }}
+
+          {{ end }}

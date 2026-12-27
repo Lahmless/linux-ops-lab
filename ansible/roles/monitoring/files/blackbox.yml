@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+modules:
+  # 200 응답이고 본문에 "정상"이 있어야 성공. 열 때마다 DB에 한 줄이 저장된다
+  page:
+    prober: http
+    timeout: 8s
+    http:
+      preferred_ip_protocol: ip4
+      fail_if_not_ssl: true
+      fail_if_body_not_matches_regexp: ["정상"]
+      tls_config: {ca_file: /etc/opslab/ca.crt}
+  redirect:
+    prober: http
+    timeout: 5s
+    http: {preferred_ip_protocol: ip4, follow_redirects: false, valid_status_codes: [301]}
+  tls:
+    prober: tcp
+    timeout: 5s
+    tcp: {preferred_ip_protocol: ip4, tls: true, tls_config: {ca_file: /etc/opslab/ca.crt}}

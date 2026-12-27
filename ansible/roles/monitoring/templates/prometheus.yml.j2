@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+global: {scrape_interval: 15s, scrape_timeout: 10s, evaluation_interval: 15s}
+rule_files: [/etc/opslab/rules.yml]
+alerting:
+  alertmanagers: [{static_configs: [{targets: ["127.0.0.1:9093"]}]}]
+scrape_configs:
+  - job_name: node
+    static_configs:
+{% for name, address in access_servers.items() %}
+      - {targets: ["{{ '127.0.0.1' if name == 'ops' else address }}:9100"], labels: {server: {{ name }}}}
+{% endfor %}
+  - job_name: mysql
+    static_configs: [{targets: ["{{ access_servers.db }}:9104"], labels: {server: db}}]
+  - job_name: page
+    metrics_path: /probe
+    params: {module: [page]}
+    static_configs: [{targets: ["https://web/"], labels: {server: web}}]
+    relabel_configs: &probe
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [__address__], target_label: instance}
+      - {target_label: __address__, replacement: "127.0.0.1:9115"}
+  - job_name: redirect
+    metrics_path: /probe
+    params: {module: [redirect]}
+    static_configs: [{targets: ["http://web/"], labels: {server: web}}]
+    relabel_configs: *probe
+  - job_name: tls
+    metrics_path: /probe
+    params: {module: [tls]}
+    static_configs: [{targets: ["ops:3000", "ops:6514", "ops:8000"], labels: {server: ops}}]
+    relabel_configs: *probe
