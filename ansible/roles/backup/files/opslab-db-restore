@@ -39,7 +39,7 @@ if [ "$mode" = before-drop ]; then
   # 마지막 DROP TABLE을 찾아, 그 작업이 시작되는 위치(GTID)에서 멈춘다
   for i in "${!logs[@]}"; do
     at=$(mariadb-binlog --base64-output=never "${logs[$i]}" 2>/dev/null | awk '
-      /^# at / { here = $3 } / GTID [0-9]+-[0-9]+-[0-9]+/ { start = here }
+      /^# at / { here = $3 } /\tGTID [0-9]+-[0-9]+-[0-9]+/ { start = here }
       /^DROP TABLE .*checks/ { found = start } END { if (found) print found }')
     [ -n "$at" ] && stop=("$i" "$at")
   done

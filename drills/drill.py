@@ -77,7 +77,9 @@ def table():
 
 
 # 장애마다: 내는 명령 → 볼 알림 → 원인을 찾는 명령 → 고치는 명령 → 정상인지 보는 방법
-APP_INI = "sed -i 's/^host = .*/host = 10.77.0.99x/' /etc/opslab/app.ini"
+APP_INI = "sed -i 's/^\\[db\\]/[dbb]/' /etc/opslab/app.ini"
+# 설정 파일에는 암호가 있어 비교 내용은 감춰진다. 어느 작업이 코드와 다른지만 본다
+CHANGED = "{ grep -B1 -E '^changed:' || true; } | grep -oE 'TASK \\[[^]]+|^[-+][ A-Za-z].*'"
 LEAK = r"""sed -i 's/^def record():/KEPT = []\n\n\ndef record():/; s/^    now = datetime.now()/    KEPT.append(bytearray(80_000_000))\n    now = datetime.now()/' /opt/opslab-app/app.py"""
 FILL = r"""head -c 146800640 /dev/zero > /var/log/debug-app.log
 nohup bash -c 'while head -c 262144 /dev/zero >> /var/log/debug-app.log; do sleep 0.5; done' >/dev/null 2>&1 &
@@ -86,8 +88,8 @@ DRILLS = {
     "DR-01": {"server": "app", "alert": "A-01", "fault": "pkill -9 -f /opt/opslab-app/app.py",
               "look": [("app", "journalctl -u opslab-app -n 6 --no-pager -o short-iso | cut -c1-160")], "fix": None},
     "DR-02": {"server": "app", "alert": "A-02", "fault": f"{APP_INI}; systemctl restart opslab-app",
-              "look": [("app", "systemctl is-active opslab-app; journalctl -u opslab-app -n 200 --no-pager -o cat | grep -E 'Error|실패|오류|repeated' | sort | uniq -c | tail -4"),
-                       ("ops", f"{DEPLOY} --tags app --check --diff 2>/dev/null | grep -E '^[-+][a-z]' | grep -v password")],
+              "look": [("app", "systemctl is-active opslab-app; journalctl -u opslab-app --since -3min --no-pager -o cat | grep -E 'Error|repeated|Failed' | sort | uniq -c | tail -4"),
+                       ("ops", f"{DEPLOY} --tags app --check --diff 2>/dev/null | {CHANGED}")],
               "fix": ("ops", f"{DEPLOY} --tags app")},
     "DR-03": {"server": "web", "alert": "A-04", "fault": FILL,
               "look": [("web", "df -h /var/log | tail -1; du -ah /var/log | sort -rh | sed -n 2,4p; fuser -v /var/log/debug-app.log 2>&1 | tail -1; ps -eo pid,args | grep '[d]ebug-app' | head -2")],
@@ -102,7 +104,7 @@ DRILLS = {
               # 메모리가 차서 커널이 프로세스를 죽인 순간을 장애 시각으로 본다
               "begin": ("app", "n=$(sed -n 's/^oom_kill //p' /sys/fs/cgroup/memory.events); for i in $(seq 1200); do [ $(sed -n 's/^oom_kill //p' /sys/fs/cgroup/memory.events) -gt $n ] && { date +%s.%N; break; }; sleep 0.2; done"),
               "look": [("app", "journalctl -u opslab-app -n 40 --no-pager -o cat | grep -iE 'oom|kill|memory' | tail -4; systemctl show opslab-app -p MemoryMax,NRestarts,MemoryCurrent"),
-                       ("ops", f"{DEPLOY} --tags app --check --diff 2>/dev/null | grep -E '^[-+][ A-Za-z]'")],
+                       ("ops", f"{DEPLOY} --tags app --check 2>/dev/null | {CHANGED}")],
               "fix": ("ops", f"{DEPLOY} --tags app"),
               "ok": lambda: sh("app", "! grep -q KEPT /opt/opslab-app/app.py && systemctl is-active -q opslab-app")[0] == 0 and page()},
     "DR-06": {"server": "db", "alert": "A-02", "fault": "sed -i '/port=\"3306\"/d' /etc/firewalld/zones/opslab.xml && firewall-cmd -q --reload; ss -K dport 1 >/dev/null 2>&1; true",
