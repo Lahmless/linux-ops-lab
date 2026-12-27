@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AuthenticationMethods publickey
+AllowGroups opslab-ssh deploy
+MaxAuthTries 3
+LoginGraceTime 30
+ClientAliveInterval 60
+ClientAliveCountMax 3
+X11Forwarding no
+AllowAgentForwarding no
+Banner /etc/issue.net
+# ops는 다른 서버로 가는 길목이라 연결 전달(ProxyJump, SSH 터널)을 허용한다
+AllowTcpForwarding {{ 'local' if inventory_hostname == 'ops' else 'no' }}
+# 한 번 실패할 때마다 20초가 쌓이고 60초를 넘으면 그 주소를 막는다. 최대 10분
+PerSourcePenalties authfail:20s noauth:5s min:60s max:600s
+# ops에서 오는 접속을 막으면 관리와 배포까지 모두 막히므로 뺀다
+PerSourcePenaltyExemptList {{ access_servers.ops }}

@@ -1,0 +1,28 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 사설 인증 기관과 서버 인증서를 다룬다(ops에서만 실행).
+#   opslab-cert check <이름> <SAN>          30일 넘게 남았고 SAN이 맞으면 0
+#   opslab-cert issue <이름> <SAN> [기간]   새로 발급(기본 90일)
+set -Eeuo pipefail
+umask 077
+dir=/srv/ops/pki; name=$2; san=$3; days=${4:-90}
+ec() { openssl ecparam -name prime256v1 -genkey -noout -out "$1"; }
+case $1 in
+  check)
+    openssl verify -CAfile "$dir/ca.crt" "$dir/$name.crt" >/dev/null 2>&1
+    openssl x509 -in "$dir/$name.crt" -noout -checkend $((30 * 86400)) >/dev/null
+    [ "$(openssl x509 -in "$dir/$name.crt" -noout -ext subjectAltName | tail -1 | tr -d ' ' | sed 's/IPAddress/IP/g')" = "$san" ] ;;
+  issue)
+    mkdir -p "$dir"
+    if [ ! -f "$dir/ca.crt" ]; then
+      ec "$dir/ca.key"
+      openssl req -x509 -new -key "$dir/ca.key" -sha256 -days 3650 -subj '/O=opslab/CN=opslab private CA' -out "$dir/ca.crt" \
+        -addext 'basicConstraints=critical,CA:TRUE,pathlen:0' -addext 'keyUsage=critical,keyCertSign,cRLSign'
+    fi
+    # 키와 인증서를 모두 만든 다음 한꺼번에 바꾼다
+    ec "$dir/$name.key.new"
+    openssl req -new -key "$dir/$name.key.new" -subj "/O=opslab/CN=$name" |
+      openssl x509 -req -CA "$dir/ca.crt" -CAkey "$dir/ca.key" -days "$days" -sha256 -out "$dir/$name.crt.new" 2>/dev/null \
+        -extfile <(printf 'subjectAltName=%s\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\n' "$san")
+    mv "$dir/$name.key.new" "$dir/$name.key"; mv "$dir/$name.crt.new" "$dir/$name.crt" ;;
+esac

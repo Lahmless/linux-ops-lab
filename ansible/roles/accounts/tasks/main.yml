@@ -1,0 +1,105 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 그룹
+  ansible.builtin.group: {name: "{{ item.name }}", gid: "{{ item.gid }}"}
+  loop: [{name: opslab-ssh, gid: 2100}, {name: opslab-log, gid: 2101}]
+  loop_control: {label: "{{ item.name }}"}
+
+- name: 암호 기본값(기간과 최소 길이)
+  ansible.builtin.lineinfile:
+    path: /etc/login.defs
+    regexp: '^\s*{{ item.key }}\s'
+    line: "{{ item.key }} {{ item.value }}"
+  loop: "{{ {'PASS_MAX_DAYS': 90, 'PASS_MIN_DAYS': 1, 'PASS_WARN_AGE': 7, 'UMASK': '022', 'HOME_MODE': '0700'} | dict2items }}"
+
+- name: 암호 복잡도
+  ansible.builtin.copy:
+    dest: /etc/security/pwquality.conf.d/opslab.conf
+    mode: "0644"
+    content: |
+      minlen = 12
+      minclass = 3
+      enforce_for_root
+
+- name: 암호를 5번 틀리면 10분 잠금
+  ansible.builtin.copy:
+    dest: /etc/security/faillock.conf
+    mode: "0644"
+    content: |
+      deny = 5
+      unlock_time = 600
+
+- name: 로그인 설정에 계정 잠금 넣기
+  ensure_state:
+    test: '[ "$(authselect current --raw)" = "local with-faillock without-nullok" ]; authselect check >/dev/null'
+    apply: authselect select local with-faillock without-nullok --force --nobackup
+
+- name: su는 관리자 그룹만
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/su
+    regexp: '^#?auth\s+required\s+pam_wheel.so'
+    line: "auth            required        pam_wheel.so use_uid"
+    insertafter: 'pam_rootok.so'
+
+- name: 10분 동안 쓰지 않으면 끊기, 파일 기본 권한
+  ansible.builtin.copy:
+    dest: /etc/profile.d/opslab.sh
+    mode: "0644"
+    content: |
+      readonly TMOUT=600
+      export TMOUT
+      umask 022
+
+- name: 쓰는 계정
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    uid: "{{ item.uid }}"
+    groups: "{{ role_groups[item.role] }}"
+    shell: /bin/bash
+    expires: -1
+    # 관리자만 sudo용 암호를 쓴다. 나머지는 암호가 없고 키로만 들어온다
+    password: "{{ admin_password_hash if item.role == 'admin' else '!' }}"
+    update_password: on_create
+    password_expire_max: "{{ 90 if item.role == 'admin' else -1 }}"
+    password_expire_min: "{{ 1 if item.role == 'admin' else 0 }}"
+  vars:
+    admin_password_hash: "{{ lookup('password', '/srv/ops/secrets/sudo_' + item.name + ' length=20 chars=ascii_letters,digits encrypt=sha512_crypt') }}"
+  loop: "{{ people | selectattr('state', 'eq', 'active') | list }}"
+  loop_control: {label: "{{ item.name }}"}
+  when: inventory_hostname in role_servers[item.role]
+
+- name: 공개 키 폴더
+  ansible.builtin.file: {path: "/home/{{ item.name }}/.ssh", state: directory, owner: "{{ item.name }}", group: "{{ item.name }}", mode: "0700"}
+  loop: "{{ people | selectattr('state', 'eq', 'active') | list }}"
+  loop_control: {label: "{{ item.name }}"}
+  when: inventory_hostname in role_servers[item.role]
+
+- name: 공개 키
+  ansible.builtin.copy:
+    src: "/srv/ops/ssh/people/{{ item.name }}.pub"
+    dest: "/home/{{ item.name }}/.ssh/authorized_keys"
+    owner: "{{ item.name }}"
+    group: "{{ item.name }}"
+    mode: "0600"
+  loop: "{{ people | selectattr('state', 'eq', 'active') | list }}"
+  loop_control: {label: "{{ item.name }}"}
+  when: inventory_hostname in role_servers[item.role]
+
+- name: 막은 계정은 잠그고 키를 지우고 열린 접속을 끊기
+  ensure_state:
+    test: |
+      id {{ item.name }} >/dev/null 2>&1 || exit 0
+      [ "$(getent passwd {{ item.name }} | cut -d: -f7)" = /sbin/nologin ]
+      getent shadow {{ item.name }} | cut -d: -f2 | grep -q '^!'
+      [ "$(getent shadow {{ item.name }} | cut -d: -f8)" = 1 ]
+      [ ! -e /home/{{ item.name }}/.ssh/authorized_keys ]
+      ! pgrep -u {{ item.name }} >/dev/null
+    apply: |
+      usermod --lock --expiredate 1970-01-02 --shell /sbin/nologin {{ item.name }}
+      unlink /home/{{ item.name }}/.ssh/authorized_keys || true
+      pkill -KILL -u {{ item.name }} || true
+      sleep 1
+  loop: "{{ people | selectattr('state', 'eq', 'disabled') | list }}"
+  loop_control: {label: "{{ item.name }}"}
+
+- name: 운영자의 sudo 범위
+  ansible.builtin.template: {src: sudoers.j2, dest: /etc/sudoers.d/20-operator, mode: "0440", validate: "visudo -cf %s"}

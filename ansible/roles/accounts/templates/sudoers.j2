@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 운영자는 아래 명령만 쓸 수 있다. 편집기와 화면을 넘겨 보는 명령은 넣지 않는다.
+{% set names = people | selectattr('role', 'eq', 'operator') | selectattr('state', 'eq', 'active') | map(attribute='name') | list %}
+{% if names %}
+Cmnd_Alias OPSLAB_OPERATOR = \
+{% for s in operator_services[inventory_hostname] %}
+    /usr/bin/systemctl --no-pager status {{ s }}, /usr/bin/systemctl restart {{ s }}{{ '' if loop.last else ', \\' }}
+{% endfor %}
+{{ names | join(', ') }} ALL=(root) NOPASSWD: OPSLAB_OPERATOR
+{% endif %}

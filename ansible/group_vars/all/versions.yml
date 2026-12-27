@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# GitHub에서 받는 프로그램. SHA-256이 다르면 설치를 멈춘다.
+downloads:
+  prometheus:
+    url: https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz
+    sha256: 9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427
+    files: [prometheus, promtool]
+  alertmanager:
+    url: https://github.com/prometheus/alertmanager/releases/download/v0.35.1/alertmanager-0.35.1.linux-amd64.tar.gz
+    sha256: 626bb9ae4486e14044705a6d6a0394f2ad8e3bf40df918f18f15b3d3775aa069
+    files: [alertmanager, amtool]
+  blackbox_exporter:
+    url: https://github.com/prometheus/blackbox_exporter/releases/download/v0.30.0/blackbox_exporter-0.30.0.linux-amd64.tar.gz
+    sha256: 91a606bba48670aa51ec451180758c9ceaf64beacfc4fc7b717b74a25338845c
+    files: [blackbox_exporter]
+  node_exporter:
+    url: https://github.com/prometheus/node_exporter/releases/download/v1.13.1/node_exporter-1.13.1.linux-amd64.tar.gz
+    sha256: 5c00c5234f1ee45900b25539a5a0ab82146a098c15c16a4ec3bc855b597a6477
+    files: [node_exporter]
+  mysqld_exporter:
+    url: https://github.com/prometheus/mysqld_exporter/releases/download/v0.21.0/mysqld_exporter-0.21.0.linux-amd64.tar.gz
+    sha256: dc38d4173ab07d1e2ec8699a3957d29d31c0b9619822cc3a451771c468f704c7
+    files: [mysqld_exporter]
+  mailpit:
+    url: https://github.com/axllent/mailpit/releases/download/v1.35.1/mailpit-linux-amd64.tar.gz
+    sha256: f4c0d62fcb32faa9747037990dc7667a255224055c9ed482511448fd85e94e20
+    files: [mailpit]
+  rest-server:
+    url: https://github.com/restic/rest-server/releases/download/v0.15.0/rest-server_0.15.0_linux_amd64.tar.gz
+    sha256: 822e3d7211077305ec358a8c6548ef46307ae53f71bc6a4a6da72ac53e35e007
+    files: [rest-server]
+  restic:
+    url: https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2
+    sha256: 0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7
+    files: [restic]
+# 서버마다 설치할 프로그램
+server_programs:
+  ops: [node_exporter, restic, prometheus, alertmanager, blackbox_exporter, mailpit, rest-server]
+  web: [node_exporter, restic]
+  app: [node_exporter, restic]
+  db: [node_exporter, restic, mysqld_exporter]

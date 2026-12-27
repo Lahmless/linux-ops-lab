@@ -1,0 +1,34 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 방화벽 구역(접속 허용표)
+  ansible.builtin.template: {src: zone.xml.j2, dest: /etc/firewalld/zones/opslab.xml, mode: "0600"}
+  notify: 방화벽 다시 읽기
+
+- name: 기본 구역을 opslab으로
+  ansible.builtin.lineinfile: {path: /etc/firewalld/firewalld.conf, regexp: '^DefaultZone=', line: DefaultZone=opslab}
+  notify: 방화벽 다시 시작
+
+- name: firewalld 추가 설정 폴더
+  ansible.builtin.file: {path: /etc/systemd/system/firewalld.service.d, state: directory, mode: "0755"}
+
+- name: firewalld가 강제로 종료돼도 자동으로 다시 시작(Rocky 기본 설정에는 없음)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/firewalld.service.d/restart.conf
+    mode: "0644"
+    content: |
+      [Service]
+      Restart=on-failure
+      RestartSec=1
+
+- name: 방화벽 서비스
+  ansible.builtin.systemd_service: {name: firewalld, enabled: true, state: started, daemon_reload: true}
+
+- name: 바로 적용
+  ansible.builtin.meta: flush_handlers
+
+# 파일은 그대로인데 firewall-cmd로 실행 중인 규칙만 바꾼 경우를 찾는다
+- name: 실행 중인 규칙이 파일과 같은지
+  ensure_state:
+    test: |
+      [ "$(firewall-cmd --get-default-zone)" = opslab ]
+      diff <(firewall-cmd --zone=opslab --list-all | tail -n +2 | sort) <(firewall-cmd --permanent --zone=opslab --list-all | tail -n +2 | sort)
+    apply: firewall-cmd --reload

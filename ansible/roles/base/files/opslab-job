@@ -1,0 +1,20 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 예약 작업을 실행하고 결과를 node_exporter가 읽는 지표로 남긴다.
+# 쓰는 법: opslab-job <이름> <명령...>
+set -uo pipefail
+name=$1; shift
+file=/var/lib/opslab/textfile/job_$name.prom
+last_ok=$(sed -n 's/^opslab_job_last_success_timestamp_seconds{.*} //p' "$file" 2>/dev/null)
+start=$(date +%s)
+"$@"; code=$?
+end=$(date +%s)
+[ $code -eq 0 ] && last_ok=$end
+{
+  echo "opslab_job_last_exit_code{task=\"$name\"} $code"
+  echo "opslab_job_last_run_timestamp_seconds{task=\"$name\"} $end"
+  echo "opslab_job_duration_seconds{task=\"$name\"} $((end - start))"
+  [ -n "$last_ok" ] && echo "opslab_job_last_success_timestamp_seconds{task=\"$name\"} $last_ok"
+} > "$file.tmp"
+chmod 644 "$file.tmp"; mv "$file.tmp" "$file"
+exit $code

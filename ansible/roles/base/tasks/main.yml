@@ -1,0 +1,69 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 기본 패키지
+  ansible.builtin.dnf:
+    name: [rsyslog, rsyslog-openssl, logrotate, firewalld, libpwquality, authselect, openssl, iproute, procps-ng, diffutils, bzip2, tar]
+    install_weak_deps: false
+
+- name: 시간대
+  ansible.builtin.file: {src: ../usr/share/zoneinfo/Asia/Seoul, dest: /etc/localtime, state: link, force: true}
+
+- name: 공용 폴더
+  ansible.builtin.file: {path: "{{ item }}", state: directory, mode: "0755"}
+  loop: [/etc/opslab, /var/lib/opslab, /var/lib/opslab/textfile]
+
+- name: 작업 결과를 지표로 남기는 도구
+  ansible.builtin.copy: {src: opslab-job, dest: /usr/local/sbin/opslab-job, mode: "0755"}
+
+- name: 컨테이너를 다시 켜면 비워지는 /var/log의 하위 폴더를 부팅 때 만들기
+  ansible.builtin.template: {src: tmpfiles.conf.j2, dest: /etc/tmpfiles.d/opslab.conf, mode: "0644"}
+
+- name: journald 설정 폴더
+  ansible.builtin.file: {path: /etc/systemd/journald.conf.d, state: directory, mode: "0755"}
+
+- name: journald는 메모리에 32MB까지만
+  ansible.builtin.copy:
+    dest: /etc/systemd/journald.conf.d/opslab.conf
+    mode: "0644"
+    content: |
+      [Journal]
+      Storage=volatile
+      RuntimeMaxUse=32M
+  notify: journald 다시 시작
+
+- name: 내려받은 파일 보관 폴더(ops)
+  ansible.builtin.file: {path: /srv/ops/cache/bin, state: directory, mode: "0755"}
+  when: inventory_hostname == 'ops'
+
+- name: GitHub 배포판 내려받기(ops)
+  ansible.builtin.get_url:
+    url: "{{ item.value.url }}"
+    dest: "/srv/ops/cache/{{ item.value.url | basename }}"
+    checksum: "sha256:{{ item.value.sha256 }}"
+    mode: "0644"
+  loop: "{{ downloads | dict2items }}"
+  loop_control: {label: "{{ item.key }}"}
+  register: download
+  until: download is succeeded
+  retries: 3
+  when: inventory_hostname == 'ops'
+
+- name: 실행 파일 꺼내기(ops)
+  ensure_state:
+    test: |
+      for f in {{ item.value.files | join(' ') }}; do [ "$(cat /srv/ops/cache/bin/$f.sha256)" = {{ item.value.sha256 }} ]; [ -x /srv/ops/cache/bin/$f ]; done
+    apply: |
+      a=/srv/ops/cache/{{ item.value.url | basename }}
+      for f in {{ item.value.files | join(' ') }}; do
+        case $a in
+          *.bz2) bzcat "$a" > /srv/ops/cache/bin/$f ;;
+          *) tar -xzOf "$a" --wildcards "$(tar -tzf "$a" | grep -E "(^|/)$f$")" > /srv/ops/cache/bin/$f ;;
+        esac
+        chmod 755 /srv/ops/cache/bin/$f; echo {{ item.value.sha256 }} > /srv/ops/cache/bin/$f.sha256
+      done
+  loop: "{{ downloads | dict2items }}"
+  loop_control: {label: "{{ item.key }}"}
+  when: inventory_hostname == 'ops'
+
+- name: 서버마다 필요한 프로그램 설치
+  ansible.builtin.copy: {src: "/srv/ops/cache/bin/{{ item }}", dest: "/usr/local/bin/{{ item }}", mode: "0755"}
+  loop: "{{ server_programs[inventory_hostname] | map('extract', downloads) | map(attribute='files') | flatten }}"

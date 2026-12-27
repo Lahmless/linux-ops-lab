@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 Jong Seo Im. All rights reserved. 접속 허용표(access.yml)에서 만든 파일 -->
+<zone target="DROP">
+  <short>opslab</short>
+{% for r in access_rules if inventory_hostname in r.to %}
+{% for f in r['from'] %}
+{% for p in r.ports %}
+  <rule family="ipv4"><source address="{{ access_pc if f == 'pc' else access_servers[f] }}"/><port port="{{ p }}" protocol="tcp"/><accept/></rule>
+{% endfor %}
+{% endfor %}
+{% endfor %}
+{% for f in access_ping_from if f != inventory_hostname %}
+  <rule family="ipv4"><source address="{{ access_servers[f] }}"/><icmp-type name="echo-request"/><accept/></rule>
+{% endfor %}
+</zone>

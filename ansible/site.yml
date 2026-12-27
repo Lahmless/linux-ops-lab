@@ -1,0 +1,77 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 서버 4대의 모든 설정. deploy.sh로 실행한다.
+- name: 모든 서버의 기본 설정
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true
+  roles:
+    - {role: base, tags: base}
+    - {role: accounts, tags: accounts}
+    - {role: sshd, tags: sshd}
+    - {role: firewall, tags: firewall}
+
+- name: 인증 기관과 인증서
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true
+  roles:
+    - {role: tls, tags: tls}
+
+- name: 로그를 ops에 모으기
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true
+  roles:
+    - {role: logging, tags: logging}
+
+- name: DB
+  hosts: db
+  gather_facts: false
+  any_errors_fatal: true
+  roles:
+    - {role: db, tags: db}
+
+- name: 점검용 페이지
+  hosts: app
+  gather_facts: false
+  any_errors_fatal: true
+  roles:
+    - {role: app, tags: app}
+
+- name: 웹
+  hosts: web
+  gather_facts: false
+  any_errors_fatal: true
+  roles:
+    - {role: web, tags: web}
+
+- name: 백업
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true
+  roles:
+    - {role: backup, tags: backup}
+
+- name: 모니터링과 알림
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true
+  roles:
+    - {role: monitoring, tags: monitoring}
+
+- name: 네 서버를 거쳐 점검용 페이지가 열리는지 확인
+  hosts: ops
+  gather_facts: false
+  any_errors_fatal: true
+  tasks:
+    - name: 점검용 페이지 열기
+      ansible.builtin.uri:
+        url: https://web/
+        ca_path: /etc/opslab/ca.crt
+        return_content: true
+      register: page
+      until: page.status == 200
+      retries: 10
+      delay: 2
+      tags: always
+      when: not ansible_check_mode

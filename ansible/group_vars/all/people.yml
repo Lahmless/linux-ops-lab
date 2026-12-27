@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 사람 계정 목록. state를 disabled로 바꿔 배포하면 모든 서버에서 막히고 열린 접속도 끊긴다.
+people:
+  - {name: admin01, uid: 2001, role: admin, state: active}
+  - {name: oper01, uid: 2002, role: operator, state: active}
+  - {name: view01, uid: 2003, role: viewer, state: active}
+role_groups:
+  admin: [wheel, opslab-ssh, opslab-log]
+  operator: [opslab-ssh]
+  viewer: [opslab-ssh, opslab-log]
+# 조회자는 모은 로그와 화면이 있는 ops에만 계정을 둔다
+role_servers:
+  admin: [ops, web, app, db]
+  operator: [ops, web, app, db]
+  viewer: [ops]
+# 운영자가 sudo로 상태를 보고 다시 시작할 수 있는 서비스
+operator_services:
+  ops: [prometheus, alertmanager, grafana-server, rsyslog]
+  web: [nginx, rsyslog]
+  app: [opslab-app, rsyslog]
+  db: [mariadb, rsyslog]

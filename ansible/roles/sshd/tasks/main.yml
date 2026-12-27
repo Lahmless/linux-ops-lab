@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 접속 경고문
+  ansible.builtin.copy:
+    dest: /etc/issue.net
+    mode: "0644"
+    content: |
+      허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.
+      Authorized users only. All access is logged.
+
+- name: SSH 설정
+  ansible.builtin.template: {src: sshd.conf.j2, dest: /etc/ssh/sshd_config.d/10-opslab.conf, mode: "0600", validate: "/usr/sbin/sshd -t -f %s"}
+  notify: sshd 다시 읽기
+
+- name: 배포용 계정의 공개 키는 ops에서만 쓸 수 있음
+  ansible.builtin.copy:
+    dest: /home/deploy/.ssh/authorized_keys
+    owner: deploy
+    group: deploy
+    mode: "0600"
+    content: |
+      from="{{ access_servers.ops }}",no-agent-forwarding,no-port-forwarding,no-X11-forwarding {{ lookup('file', '/srv/ops/ssh/deploy.pub') }}
+
+- name: SSH 서비스
+  ansible.builtin.systemd_service: {name: sshd, enabled: true, state: started}

@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 처음 구축할 때는 아직 서비스가 없으므로 실행 중인 것만 다시 시작한다
+- name: 인증서를 쓰는 서비스 다시 시작
+  ansible.builtin.shell: "systemctl -q is-active {{ item }} && systemctl restart {{ item }}; true"
+  loop: "{{ ['nginx'] if inventory_hostname == 'web' else ['rsyslog', 'grafana-server', 'opslab-rest-server'] }}"

@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 방화벽 다시 시작
+  ansible.builtin.systemd_service: {name: firewalld, state: restarted}
+- name: 방화벽 다시 읽기
+  ansible.builtin.command: firewall-cmd --reload

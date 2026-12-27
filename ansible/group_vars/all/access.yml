@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 접속 허용표. docs/02_접속허용표.md와 같은 내용이며 check_access.py가 둘을 비교한다.
+# 방화벽 설정과 접속 차단 시험이 이 파일 하나를 함께 쓴다.
+access_servers: {ops: 10.77.0.10, web: 10.77.0.11, app: 10.77.0.12, db: 10.77.0.13}
+# PC에서 온 접속은 Docker 네트워크의 게이트웨이 주소로 보인다
+access_pc: 10.77.0.1
+access_rules:
+  - {id: N-01, from: [pc], to: [web], ports: [443]}
+  - {id: N-02, from: [pc], to: [web], ports: [80]}
+  - {id: N-03, from: [pc], to: [ops], ports: [22]}
+  - {id: N-04, from: [pc], to: [ops], ports: [3000]}
+  - {id: N-05, from: [ops], to: [web, app, db], ports: [22]}
+  - {id: N-06, from: [ops], to: [web, app, db], ports: [9100]}
+  - {id: N-07, from: [ops], to: [web], ports: [443, 80]}
+  - {id: N-08, from: [ops], to: [db], ports: [9104]}
+  - {id: N-09, from: [web], to: [app], ports: [8080]}
+  - {id: N-10, from: [app], to: [db], ports: [3306]}
+  - {id: N-11, from: [web, app, db], to: [ops], ports: [6514]}
+  - {id: N-12, from: [web, app, db], to: [ops], ports: [8000]}
+access_ping_from: [ops]

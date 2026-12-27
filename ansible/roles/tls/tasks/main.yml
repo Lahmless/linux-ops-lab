@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 인증서 도구(ops)
+  ansible.builtin.copy: {src: opslab-cert, dest: /usr/local/sbin/opslab-cert, mode: "0755"}
+  when: inventory_hostname == 'ops'
+
+- name: 인증서 발급과 갱신(ops, 30일 아래로 남으면 새로 발급)
+  ensure_state:
+    test: "opslab-cert check {{ item.name }} {{ item.san }}"
+    apply: "opslab-cert issue {{ item.name }} {{ item.san }}"
+  loop:
+    - {name: web, san: "DNS:web,DNS:localhost,IP:127.0.0.1"}
+    - {name: ops, san: "DNS:ops,DNS:localhost,IP:127.0.0.1"}
+  loop_control: {label: "{{ item.name }}"}
+  when: inventory_hostname == 'ops'
+
+- name: 인증 기관의 인증서(개인 키는 ops 밖으로 나가지 않음)
+  ansible.builtin.copy: {src: /srv/ops/pki/ca.crt, dest: /etc/opslab/ca.crt, mode: "0644"}
+
+- name: 서버의 개인 키를 읽을 수 있는 그룹
+  ansible.builtin.group: {name: opslab-tls, gid: 2102}
+
+- name: 서버 인증서와 키
+  ansible.builtin.copy:
+    src: "/srv/ops/pki/{{ inventory_hostname }}.{{ item.ext }}"
+    dest: "/etc/opslab/tls.{{ item.ext }}"
+    group: opslab-tls
+    mode: "{{ item.mode }}"
+  diff: false
+  loop: [{ext: crt, mode: "0644"}, {ext: key, mode: "0640"}]
+  loop_control: {label: "{{ item.ext }}"}
+  notify: "인증서를 쓰는 서비스 다시 시작"
+  when: inventory_hostname in ['web', 'ops']
+
+- name: 인증서를 날마다 확인하고 갱신하는 예약 작업(ops)
+  ansible.builtin.include_role: {name: timer}
+  vars:
+    timer_name: opslab-cert-renew
+    timer_description: 인증서 확인과 갱신
+    timer_calendar: "*-*-* 04:30:00"
+    timer_command: /usr/local/sbin/opslab-job cert-renew /bin/bash /srv/repo/ansible/deploy.sh --tags tls
+  when: inventory_hostname == 'ops'
