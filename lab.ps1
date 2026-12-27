@@ -5,11 +5,14 @@
 #   drift    실제 설정이 코드와 다른 곳을 찾기(바꾸지 않음)
 #   check    점검용 페이지와 서버 상태 확인
 #   versions 설치된 패키지를 저장된 목록과 비교(-Save: 목록을 새로 저장)
+#   test     4단계 시험 모두 실행
+#   detect   일부러 망가뜨려 시험이 잡는지 확인
+#   recover-db  잃어버린 db 서버를 새로 만들고 백업으로 되살리기
 #   down     서버 끄기(데이터는 남음)
 #   start    껐던 서버 켜기
 #   destroy  서버와 데이터 볼륨을 모두 지우기(-Force 필요)
 param(
-  [ValidateSet('up', 'apply', 'drift', 'check', 'versions', 'down', 'start', 'destroy')][string]$Command = 'up',
+  [ValidateSet('up', 'apply', 'drift', 'check', 'versions', 'test', 'detect', 'recover-db', 'down', 'start', 'destroy')][string]$Command = 'up',
   [switch]$Save, [switch]$Force
 )
 $ErrorActionPreference = 'Stop'
@@ -125,6 +128,39 @@ switch ($Command) {
       $diff | ForEach-Object { '  {0} {1}' -f $(if ($_.SideIndicator -eq '=>') { '지금' } else { '목록' }), $_.InputObject }
     }
     if ($different) { exit 1 }
+  }
+  'test' {
+    # 결과는 tests/results에 날짜별로 남긴다
+    $stamp = Get-Date -Format 'yyyy-MM-dd_HHmm'
+    docker exec opslab-ops python3 /srv/repo/tests/server_test.py --out /root/opslab-test.jsonl
+    $code = $LASTEXITCODE
+    Invoke-Checked '시험 결과 가져오기' { docker cp -q opslab-ops:/root/opslab-test.jsonl "tests/results/${stamp}_server.jsonl" }
+    & (Join-Path $PSScriptRoot 'tests/pc_test.ps1') -Out (Join-Path $PSScriptRoot "tests/results/${stamp}_pc.jsonl")
+    if ($code -or $LASTEXITCODE) { exit 1 }
+  }
+  'detect' {
+    $stamp = Get-Date -Format 'yyyy-MM-dd_HHmm'
+    docker exec opslab-ops python3 /srv/repo/tests/detect_test.py --out /root/opslab-detect.jsonl
+    $code = $LASTEXITCODE
+    Invoke-Checked '시험 결과 가져오기' { docker cp -q opslab-ops:/root/opslab-detect.jsonl "tests/results/${stamp}_detect.jsonl" }
+    exit $code
+  }
+  'recover-db' {
+    Write-Step '1. 빈 db 서버를 켜고 등록한다'
+    Invoke-Checked '점검용 페이지 멈추기' { docker exec opslab-app systemctl stop opslab-app }
+    Invoke-Checked '서버 켜기' { docker compose up -d --no-build db }
+    Wait-Servers
+    Register-Servers
+    # 빈 DB가 최신 백업으로 올라가지 않게, 백업 설정은 되살린 다음에 배포한다
+    Write-Step '2. db를 설정한다(백업 제외)'
+    Invoke-Checked '설정 배포' { docker exec opslab-ops bash /srv/repo/ansible/deploy.sh --limit db --skip-tags backup }
+    Write-Step '3. 백업과 변경 기록으로 되살린다'
+    Invoke-Checked 'DB 되살리기' { docker exec opslab-ops opslab-db-restore from-backup }
+    Invoke-Checked '점검용 페이지 켜기' { docker exec opslab-app systemctl start opslab-app }
+    Test-Page
+    Write-Step '4. 나머지 설정을 배포하고 새 백업을 받는다'
+    Invoke-Checked '설정 배포' { docker exec opslab-ops bash /srv/repo/ansible/deploy.sh }
+    Write-Step '복구 완료'
   }
   'down' { Invoke-Checked '서버 끄기' { docker compose stop } }
   'start' { Invoke-Checked '서버 켜기' { docker compose start }; Wait-Servers }

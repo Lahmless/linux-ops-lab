@@ -1,0 +1,31 @@
+{"id":"N-PC","server":"PC","title":"PC → 127.0.0.1:443 열림","pass":true,"detail":"True"}
+{"id":"N-PC","server":"PC","title":"PC → 127.0.0.1:80 열림","pass":true,"detail":"True"}
+{"id":"N-PC","server":"PC","title":"PC → 127.0.0.1:2222 열림","pass":true,"detail":"True"}
+{"id":"N-PC","server":"PC","title":"PC → 127.0.0.1:3000 열림","pass":true,"detail":"True"}
+{"id":"NFR-04","server":"PC","title":"Docker가 127.0.0.1에만 네 포트를 엶","pass":true,"detail":"127.0.0.1:2222-\u003e22/tcp 127.0.0.1:3000-\u003e3000/tcp 127.0.0.1:443-\u003e443/tcp 127.0.0.1:80-\u003e80/tcp"}
+{"id":"NFR-04","server":"PC","title":"PC의 바깥쪽 주소로는 열리지 않음","pass":true,"detail":"주소 2개, 열린 포트 0개"}
+{"id":"N-PC","server":"PC","title":"서버 주소로 바로 접속할 수 없음","pass":true,"detail":""}
+{"id":"P-20","server":"ops","title":"admin01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. admin01"}
+{"id":"P-20","server":"web","title":"admin01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. admin01"}
+{"id":"P-20","server":"app","title":"admin01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. admin01"}
+{"id":"P-20","server":"db","title":"admin01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. admin01"}
+{"id":"P-20","server":"ops","title":"oper01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01"}
+{"id":"P-20","server":"web","title":"oper01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01"}
+{"id":"P-20","server":"app","title":"oper01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01"}
+{"id":"P-20","server":"db","title":"oper01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01"}
+{"id":"P-20","server":"ops","title":"view01 키로 접속","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. view01"}
+{"id":"P-20","server":"web","title":"view01은 web에 접속할 수 없음","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. view01@10.77.0.11: Permission denied (publickey)."}
+{"id":"FR-05","server":"web","title":"열려 있던 접속이 끊김","pass":true,"detail":"막기 전 접속 1, 끊김 True"}
+{"id":"FR-05","server":"ops","title":"계정이 막힘(키 없음, 셸 없음, 남은 프로세스 0)","pass":true,"detail":"/sbin/nologin 0"}
+{"id":"FR-05","server":"web","title":"계정이 막힘(키 없음, 셸 없음, 남은 프로세스 0)","pass":true,"detail":"/sbin/nologin 0"}
+{"id":"FR-05","server":"app","title":"계정이 막힘(키 없음, 셸 없음, 남은 프로세스 0)","pass":true,"detail":"/sbin/nologin 0"}
+{"id":"FR-05","server":"db","title":"계정이 막힘(키 없음, 셸 없음, 남은 프로세스 0)","pass":true,"detail":"/sbin/nologin 0"}
+{"id":"FR-05","server":"ops","title":"막은 계정의 새 접속 거부","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01@127.0.0.1: Permission denied (publickey)."}
+{"id":"FR-05","server":"ops","title":"다시 풀면 접속됨","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01"}
+{"id":"FR-05","server":"web","title":"다시 풀면 접속됨","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01"}
+{"id":"FR-05","server":"app","title":"다시 풀면 접속됨","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01"}
+{"id":"FR-05","server":"db","title":"다시 풀면 접속됨","pass":true,"detail":"허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. 허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다. Authorized users only. All access is logged. oper01"}
+{"id":"NFR-02","server":"PC","title":"서버 4대의 메모리 합이 4GB 이하","pass":true,"detail":"2,259MB"}
+{"id":"NFR-03","server":"PC","title":"실제 암호와 키가 저장소와 이력에 없음","pass":true,"detail":"비교한 값 19개, 발견 0개"}
+{"id":"NFR-03","server":"PC","title":"개인 키 형식의 글이 저장소와 이력에 없음","pass":true,"detail":"발견 0개"}
+{"id":"NFR-03","server":"PC","title":"secrets 폴더는 저장소에서 제외","pass":true,"detail":"0개"}

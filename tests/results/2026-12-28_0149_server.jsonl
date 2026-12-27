@@ -1,0 +1,498 @@
+{"id": "C-01", "server": "app", "title": "서비스가 켜져 있고 부팅 때 시작함", "pass": true, "detail": "6 active enabled"}
+{"id": "C-01", "server": "db", "title": "서비스가 켜져 있고 부팅 때 시작함", "pass": true, "detail": "7 active enabled"}
+{"id": "C-01", "server": "ops", "title": "서비스가 켜져 있고 부팅 때 시작함", "pass": true, "detail": "11 active enabled"}
+{"id": "C-01", "server": "web", "title": "서비스가 켜져 있고 부팅 때 시작함", "pass": true, "detail": "6 active enabled"}
+{"id": "C-02", "server": "app", "title": "실패한 서비스 없음", "pass": true, "detail": ""}
+{"id": "C-02", "server": "db", "title": "실패한 서비스 없음", "pass": true, "detail": ""}
+{"id": "C-02", "server": "ops", "title": "실패한 서비스 없음", "pass": true, "detail": ""}
+{"id": "C-02", "server": "web", "title": "실패한 서비스 없음", "pass": true, "detail": ""}
+{"id": "C-03", "server": "app", "title": "버전 python3 3.12.16", "pass": true, "detail": "3.12.16"}
+{"id": "C-03", "server": "db", "title": "버전 mariadb-server 10.11.19", "pass": true, "detail": "10.11.19"}
+{"id": "C-03", "server": "db", "title": "버전 mysqld_exporter 0.21.0", "pass": true, "detail": "mysqld_exporter, version 0.21.0 (branch: HEAD, revision: 8feed91b970d346a15c12f164957c8f9a0e3291e)\n  build user:       root@c198b0be0503\n  build date:       20261022-17:24:40"}
+{"id": "C-03", "server": "ops", "title": "버전 ansible-core 2.16.19", "pass": true, "detail": "2.16.19"}
+{"id": "C-03", "server": "ops", "title": "버전 grafana 12.4.3", "pass": true, "detail": "12.4.3"}
+{"id": "C-03", "server": "ops", "title": "버전 prometheus 3.17.0", "pass": true, "detail": "prometheus, version 3.17.0 (branch: HEAD, revision: 09044a3c117f4690a75518ae0ef591a9c7181939)\n  build user:       root@3af7b7cf674a\n  build date:       20261211-08:25:24"}
+{"id": "C-03", "server": "ops", "title": "버전 alertmanager 0.35.1", "pass": true, "detail": "alertmanager, version 0.35.1 (branch: HEAD, revision: cc2a702d3833dcdb115465827b2820cdef8a0a38)\n  build user:       root@a532a49d9959\n  build date:       20261124-22:24:56"}
+{"id": "C-03", "server": "ops", "title": "버전 blackbox_exporter 0.30.0", "pass": true, "detail": "blackbox_exporter, version 0.30.0 (branch: HEAD, revision: 7e14eb2dbd65c994e7246622061ff61a33f942d2)\n  build user:       root@648c18f3c9ac\n  build date:       20261205-19:31:08"}
+{"id": "C-03", "server": "ops", "title": "버전 node_exporter 1.13.1", "pass": true, "detail": "node_exporter, version 1.13.1 (branch: HEAD, revision: 0192dd896337e6eeb5935024cd5d8aec431caf3a)\n  build user:       root@d3f5950ebf9a\n  build date:       20261119-17:46:47"}
+{"id": "C-03", "server": "ops", "title": "버전 restic 0.20.0", "pass": true, "detail": "restic 0.20.0 compiled with go1.27.4 on linux/amd64"}
+{"id": "C-03", "server": "ops", "title": "버전 rest-server 0.15.0", "pass": true, "detail": "rest-server version rest-server 0.15.0 compiled with go1.26.10-X:nodwarf5 on linux/amd64"}
+{"id": "C-03", "server": "ops", "title": "버전 mailpit 1.35.1", "pass": true, "detail": "mailpit v1.35.1 compiled with go1.27.5 on linux/amd64"}
+{"id": "C-03", "server": "web", "title": "버전 nginx 1.26.3", "pass": true, "detail": "1.26.3"}
+{"id": "C-04", "server": "app", "title": "파일 권한 /etc/opslab/app.ini", "pass": true, "detail": "640 root opsapp"}
+{"id": "C-04", "server": "app", "title": "파일 권한 /etc/opslab/restic.env", "pass": true, "detail": "600 root root"}
+{"id": "C-04", "server": "db", "title": "파일 권한 /etc/opslab/restic.env", "pass": true, "detail": "600 root root"}
+{"id": "C-04", "server": "ops", "title": "파일 권한 /srv/ops/secrets", "pass": true, "detail": "700 root root"}
+{"id": "C-04", "server": "ops", "title": "파일 권한 /srv/ops/pki/ca.key", "pass": true, "detail": "600 root root"}
+{"id": "C-04", "server": "ops", "title": "파일 권한 /srv/ops/backup", "pass": true, "detail": "700 restserver restserver"}
+{"id": "C-04", "server": "ops", "title": "파일 권한 /srv/ops/logs", "pass": true, "detail": "2750 root opslab-log"}
+{"id": "C-04", "server": "ops", "title": "파일 권한 /etc/opslab/htpasswd", "pass": true, "detail": "640 root restserver"}
+{"id": "C-04", "server": "ops", "title": "파일 권한 /etc/grafana/grafana.ini", "pass": true, "detail": "640 root grafana"}
+{"id": "C-04", "server": "ops", "title": "파일 권한 /etc/opslab/tls.key", "pass": true, "detail": "640 root opslab-tls"}
+{"id": "C-04", "server": "ops", "title": "파일 권한 /etc/opslab/restic.env", "pass": true, "detail": "600 root root"}
+{"id": "C-04", "server": "web", "title": "파일 권한 /etc/opslab/tls.key", "pass": true, "detail": "640 root opslab-tls"}
+{"id": "C-04", "server": "web", "title": "파일 권한 /etc/opslab/restic.env", "pass": true, "detail": "600 root root"}
+{"id": "C-05", "server": "app", "title": "예약 작업 opslab-backup-etc", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 02:00:00 ; next_elapse=Mon 2026-12-28 02:00:00 KST }"}
+{"id": "C-05", "server": "db", "title": "예약 작업 opslab-backup-etc", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 02:00:00 ; next_elapse=Mon 2026-12-28 02:00:00 KST }"}
+{"id": "C-05", "server": "db", "title": "예약 작업 opslab-backup-db-full", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 01:30:00 ; next_elapse=Tue 2026-12-29 01:30:00 KST }"}
+{"id": "C-05", "server": "db", "title": "예약 작업 opslab-backup-db-binlog", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* *:00/30:00 ; next_elapse=Mon 2026-12-28 02:00:00 KST }"}
+{"id": "C-05", "server": "ops", "title": "예약 작업 opslab-backup-etc", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 02:00:00 ; next_elapse=Mon 2026-12-28 02:00:00 KST }"}
+{"id": "C-05", "server": "ops", "title": "예약 작업 opslab-restore-verify", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=Sun *-*-* 03:00:00 ; next_elapse=Sun 2027-01-03 03:00:00 KST }"}
+{"id": "C-05", "server": "ops", "title": "예약 작업 opslab-cert-renew", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 04:30:00 ; next_elapse=Mon 2026-12-28 04:30:00 KST }"}
+{"id": "C-05", "server": "ops", "title": "예약 작업 opslab-drift", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 05:00:00 ; next_elapse=Mon 2026-12-28 05:00:00 KST }"}
+{"id": "C-05", "server": "ops", "title": "예약 작업 opslab-log-retention", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 00:20:00 ; next_elapse=Tue 2026-12-29 00:20:00 KST }"}
+{"id": "C-05", "server": "ops", "title": "예약 작업 opslab-backup-prune", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 04:00:00 ; next_elapse=Mon 2026-12-28 04:00:00 KST }"}
+{"id": "C-05", "server": "web", "title": "예약 작업 opslab-backup-etc", "pass": true, "detail": "active\nTimersCalendar={ OnCalendar=*-*-* 02:00:00 ; next_elapse=Mon 2026-12-28 02:00:00 KST }"}
+{"id": "C-06", "server": "app", "title": "메모리 한도", "pass": true, "detail": "536870912"}
+{"id": "C-06", "server": "db", "title": "메모리 한도", "pass": true, "detail": "1073741824"}
+{"id": "C-06", "server": "ops", "title": "메모리 한도", "pass": true, "detail": "1610612736"}
+{"id": "C-06", "server": "web", "title": "메모리 한도", "pass": true, "detail": "536870912"}
+{"id": "C-07", "server": "app", "title": "시간대", "pass": true, "detail": "KST"}
+{"id": "C-07", "server": "db", "title": "시간대", "pass": true, "detail": "KST"}
+{"id": "C-07", "server": "ops", "title": "시간대", "pass": true, "detail": "KST"}
+{"id": "C-07", "server": "web", "title": "시간대", "pass": true, "detail": "KST"}
+{"id": "C-08", "server": "app", "title": "밖으로 열린 포트가 허용표와 같음", "pass": true, "detail": "기대 [22, 8080, 9100] / 실제 [22, 8080, 9100]"}
+{"id": "C-08", "server": "db", "title": "밖으로 열린 포트가 허용표와 같음", "pass": true, "detail": "기대 [22, 3306, 9100, 9104] / 실제 [22, 3306, 9100, 9104]"}
+{"id": "C-08", "server": "ops", "title": "밖으로 열린 포트가 허용표와 같음", "pass": true, "detail": "기대 [22, 3000, 6514, 8000] / 실제 [22, 3000, 6514, 8000]"}
+{"id": "C-08", "server": "web", "title": "밖으로 열린 포트가 허용표와 같음", "pass": true, "detail": "기대 [22, 80, 443, 9100] / 실제 [22, 80, 443, 9100]"}
+{"id": "C-09", "server": "app", "title": "서버 안에서만 쓰는 포트", "pass": true, "detail": "기대 [] / 실제 []"}
+{"id": "C-09", "server": "db", "title": "서버 안에서만 쓰는 포트", "pass": true, "detail": "기대 [] / 실제 []"}
+{"id": "C-09", "server": "ops", "title": "서버 안에서만 쓰는 포트", "pass": true, "detail": "기대 [1025, 8025, 9090, 9093, 9100, 9115] / 실제 [1025, 8025, 9090, 9093, 9100, 9115]"}
+{"id": "C-09", "server": "web", "title": "서버 안에서만 쓰는 포트", "pass": true, "detail": "기대 [] / 실제 []"}
+{"id": "C-10", "server": "ops", "title": "인증서: 우리 기관이 발급, 이름 일치, 30일 넘게 남음, 90일 이하", "pass": true, "detail": "/etc/opslab/tls.crt: OK\nCertificate will not expire\n90일\n키 일치"}
+{"id": "C-10", "server": "web", "title": "인증서: 우리 기관이 발급, 이름 일치, 30일 넘게 남음, 90일 이하", "pass": true, "detail": "/etc/opslab/tls.crt: OK\nCertificate will not expire\n90일\n키 일치"}
+{"id": "FR-06", "server": "app", "title": "암호로 접속하는 방법이 없음(키만)", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.12: Permission denied (publickey)."}
+{"id": "FR-06", "server": "db", "title": "암호로 접속하는 방법이 없음(키만)", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.13: Permission denied (publickey)."}
+{"id": "FR-06", "server": "ops", "title": "암호로 접속하는 방법이 없음(키만)", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.10: Permission denied (publickey)."}
+{"id": "FR-06", "server": "web", "title": "암호로 접속하는 방법이 없음(키만)", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.11: Permission denied (publickey)."}
+{"id": "FR-08", "server": "ops", "title": "SSH를 여러 번 실패하면 막히고 시간이 지나면 풀림", "pass": true, "detail": "4번 실패 뒤 차단: kex_exchange_identification: read: Connection reset by peer\n81초 뒤 풀림"}
+{"id": "FR-09", "server": "web", "title": "HTTP는 HTTPS로 넘김", "pass": true, "detail": "301 https://localhost/"}
+{"id": "FR-09", "server": "web", "title": "TLS 1.0 거부", "pass": true, "detail": "40B70C09BE7C0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:ssl/record/rec_layer_s3.c:918:SSL alert number 70 New, (NONE), Cipher is (NONE)"}
+{"id": "FR-09", "server": "web", "title": "TLS 1.1 거부", "pass": true, "detail": "4007C4076D740000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:ssl/record/rec_layer_s3.c:918:SSL alert number 70 New, (NONE), Cipher is (NONE)"}
+{"id": "FR-09", "server": "web", "title": "TLS 1.2 허용", "pass": true, "detail": "New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384"}
+{"id": "FR-09", "server": "web", "title": "TLS 1.3 허용", "pass": true, "detail": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"}
+{"id": "FR-11", "server": "app", "title": "서버에서 남긴 기록이 ops에 도착(일반, 접속)", "pass": true, "detail": "11"}
+{"id": "FR-11", "server": "app", "title": "원래 서버에서 지워도 ops에는 남음", "pass": true, "detail": "원래 0, ops 2"}
+{"id": "FR-11", "server": "app", "title": "ops가 멈춘 동안의 기록 3건이 나중에 도착", "pass": true, "detail": "3건"}
+{"id": "FR-11", "server": "db", "title": "서버에서 남긴 기록이 ops에 도착(일반, 접속)", "pass": true, "detail": "11"}
+{"id": "FR-11", "server": "db", "title": "원래 서버에서 지워도 ops에는 남음", "pass": true, "detail": "원래 0, ops 2"}
+{"id": "FR-11", "server": "db", "title": "ops가 멈춘 동안의 기록 3건이 나중에 도착", "pass": true, "detail": "3건"}
+{"id": "FR-11", "server": "ops", "title": "모은 로그의 권한(폴더 750, 파일 640, 조회자 그룹)", "pass": true, "detail": ""}
+{"id": "FR-11", "server": "ops", "title": "서버에서 남긴 기록이 ops에 도착(일반, 접속)", "pass": true, "detail": "11"}
+{"id": "FR-11", "server": "ops", "title": "원래 서버에서 지워도 ops에는 남음", "pass": true, "detail": "원래 0, ops 2"}
+{"id": "FR-11", "server": "web", "title": "서버에서 남긴 기록이 ops에 도착(일반, 접속)", "pass": true, "detail": "11"}
+{"id": "FR-11", "server": "web", "title": "원래 서버에서 지워도 ops에는 남음", "pass": true, "detail": "원래 0, ops 2"}
+{"id": "FR-11", "server": "web", "title": "ops가 멈춘 동안의 기록 3건이 나중에 도착", "pass": true, "detail": "3건"}
+{"id": "FR-12", "server": "ops", "title": "보관 기간이 지난 것만 지움(일반 90일, 접속 1년)", "pass": true, "detail": "./access/web/364.log.gz ./access/web/92.log.gz ./general/web/2020-01-01.log.gz ./general/web/89.log.gz"}
+{"id": "FR-12", "server": "web", "title": "20MB를 넘은 로그가 나뉘고 압축됨", "pass": true, "detail": "정상"}
+{"id": "FR-13", "server": "ops", "title": "오늘 받은 백업이 서버마다 있음", "pass": true, "detail": "ops etc\nweb etc\napp etc\ndb db-binlog db-full etc"}
+{"id": "FR-14", "server": "ops", "title": "되살린 표의 건수와 체크섬이 원본과 같음", "pass": true, "detail": "원본 149건 2105047890 / 되살린 것 [('149', '2105047890')]"}
+{"id": "FR-15", "server": "db", "title": "db의 접속 정보로 이미 보낸 백업을 지우지 못함", "pass": true, "detail": "3\n그대로\n4"}
+{"id": "FR-15", "server": "db", "title": "보관소 주소로 직접 지우기도 거부", "pass": true, "detail": "403"}
+{"id": "FR-15", "server": "db", "title": "다른 서버의 백업은 볼 수 없음", "pass": true, "detail": "401"}
+{"id": "FR-15", "server": "ops", "title": "보관소 파일은 암호화되어 있음", "pass": true, "detail": "256\n0"}
+{"id": "FR-16", "server": "ops", "title": "화면에 값이 있음: CPU 사용량(코어)", "pass": true, "detail": "['0.125641', '0.108286', '0.115444', '0.251972']"}
+{"id": "FR-16", "server": "ops", "title": "화면에 값이 있음: 메모리 사용률(서버별 한도 기준)", "pass": true, "detail": "['0.316436', '0.399909', '0.388389', '0.819590']"}
+{"id": "FR-16", "server": "ops", "title": "화면에 값이 있음: 디스크 사용률", "pass": true, "detail": "['0.077568', '0.077568', '0.077568', '0.007597', '0.077568']"}
+{"id": "FR-16", "server": "ops", "title": "화면에 값이 있음: 점검용 페이지", "pass": true, "detail": "['1']"}
+{"id": "FR-16", "server": "ops", "title": "화면에 값이 있음: DB 접속", "pass": true, "detail": "['1']"}
+{"id": "FR-16", "server": "ops", "title": "화면에 값이 있음: 인증서 남은 날(가장 짧은 것)", "pass": true, "detail": "['89.97575']"}
+{"id": "FR-16", "server": "ops", "title": "화면에 값이 있음: DB 전체 백업 뒤 지난 시간", "pass": true, "detail": "['58.68099']"}
+{"id": "FR-16", "server": "ops", "title": "화면에 값이 있음: 변경 기록 백업 뒤 지난 시간", "pass": true, "detail": "['1178.680']"}
+{"id": "FR-16", "server": "ops", "title": "수집 대상 10개 모두 정상", "pass": true, "detail": "10"}
+{"id": "N", "server": "app", "title": "ops → app:22 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "app", "title": "ops → app:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:9100 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "app", "title": "ops → app:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "ops → app:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:8080 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "app", "title": "web → app:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "web → app:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "app", "title": "db → app:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:22 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "db", "title": "ops → db:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "ops → db:9100 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "db", "title": "ops → db:9104 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "db", "title": "ops → db:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:3306 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "db", "title": "app → db:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "app → db:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "db", "title": "web → db:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:6514 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "ops", "title": "app → ops:8000 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "ops", "title": "app → ops:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "app → ops:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:6514 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "ops", "title": "web → ops:8000 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "ops", "title": "web → ops:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "web → ops:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:6514 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "ops", "title": "db → ops:8000 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "ops", "title": "db → ops:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "ops", "title": "db → ops:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:22 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "web", "title": "ops → web:80 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "web", "title": "ops → web:443 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "web", "title": "ops → web:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:9100 열림", "pass": true, "detail": "열림"}
+{"id": "N", "server": "web", "title": "ops → web:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "ops → web:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "app → web:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:22 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:80 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:443 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:1025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:3000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:3306 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:6514 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:8000 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:8025 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:8080 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:9090 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:9093 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:9100 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:9104 막힘", "pass": true, "detail": "막힘"}
+{"id": "N", "server": "web", "title": "db → web:9115 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "app", "title": "ops → app ping 열림", "pass": true, "detail": "열림"}
+{"id": "N-ping", "server": "app", "title": "web → app ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "app", "title": "db → app ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "db", "title": "ops → db ping 열림", "pass": true, "detail": "열림"}
+{"id": "N-ping", "server": "db", "title": "app → db ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "db", "title": "web → db ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "ops", "title": "app → ops ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "ops", "title": "web → ops ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "ops", "title": "db → ops ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "web", "title": "ops → web ping 열림", "pass": true, "detail": "열림"}
+{"id": "N-ping", "server": "web", "title": "app → web ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-ping", "server": "web", "title": "db → web ping 막힘", "pass": true, "detail": "막힘"}
+{"id": "N-받는쪽", "server": "app", "title": "시험한 모든 포트에 받는 쪽이 있었음", "pass": true, "detail": "모두 있음"}
+{"id": "N-받는쪽", "server": "db", "title": "시험한 모든 포트에 받는 쪽이 있었음", "pass": true, "detail": "모두 있음"}
+{"id": "N-받는쪽", "server": "ops", "title": "시험한 모든 포트에 받는 쪽이 있었음", "pass": true, "detail": "모두 있음"}
+{"id": "N-받는쪽", "server": "web", "title": "시험한 모든 포트에 받는 쪽이 있었음", "pass": true, "detail": "모두 있음"}
+{"id": "P-01", "server": "app", "title": "oper01: sudo -n systemctl --no-pager status opslab-app 가능", "pass": true, "detail": "(0)         CPU: 75ms\n     CGroup: /system.slice/opslab-app.service\n             └─45628 /usr/bin/python3 -B /opt/opslab-app/app.py\n\nDec 28 01:48:43 app systemd[1]: Started opslab-app.service - 점검용 페이지.\nDec 28 01:48:43 app python3[45628]: INFO 점검용 페이지 시작"}
+{"id": "P-01", "server": "app", "title": "oper01: sudo -n systemctl --no-pager status rsyslog 가능", "pass": true, "detail": "(0) ion, no shared curve between syslog client '10.77.0.10' and server [v8.2604.0-5.el10_3.4]\nDec 28 01:46:26 app rsyslogd[37153]: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2604.0-5.el10_3.4 try https://www.rsyslog.com/e/2359 ]"}
+{"id": "P-01", "server": "db", "title": "oper01: sudo -n systemctl --no-pager status mariadb 가능", "pass": true, "detail": "(0) s denied for user 'root'@'localhost'\nDec 28 01:49:14 db mariadbd[43576]: 2026-12-28  1:49:14 120 [Warning] Aborted connection 120 to db: 'unconnected' user: 'unauthenticated' host: '10.77.0.12' (This connection closed normally without authentication)"}
+{"id": "P-01", "server": "db", "title": "oper01: sudo -n systemctl --no-pager status rsyslog 가능", "pass": true, "detail": "(0) tion, no shared curve between syslog client '10.77.0.10' and server [v8.2604.0-5.el10_3.4]\nDec 28 01:48:11 db rsyslogd[43677]: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2604.0-5.el10_3.4 try https://www.rsyslog.com/e/2359 ]"}
+{"id": "P-01", "server": "ops", "title": "oper01: sudo -n systemctl --no-pager status prometheus 가능", "pass": true, "detail": "(0) 946+09:00 level=INFO source=main.go:1553 msg=\"Server is ready to receive web requests.\"\nDec 28 01:41:36 ops prometheus[63988]: time=2026-12-28T01:41:36.946+09:00 level=INFO source=manager.go:251 msg=\"Starting rule manager...\" component=\"rule manager\""}
+{"id": "P-01", "server": "ops", "title": "oper01: sudo -n systemctl --no-pager status alertmanager 가능", "pass": true, "detail": "(0) 00 level=INFO source=tls_config.go:395 msg=\"Listening on\" address=127.0.0.1:9093\nDec 28 01:41:36 ops alertmanager[64026]: time=2026-12-28T01:41:36.870+09:00 level=INFO source=tls_config.go:398 msg=\"TLS is disabled.\" http2=false address=127.0.0.1:9093"}
+{"id": "P-01", "server": "ops", "title": "oper01: sudo -n systemctl --no-pager status grafana-server 가능", "pass": true, "detail": "(0) erting error=\"open /etc/grafana/provisioning/alerting: no such file or directory\"\nDec 28 01:41:38 ops grafana[64056]: logger=provisioning.dashboard type=file name=opslab t=2026-12-28T01:41:38.000092562+09:00 level=warn msg=\"error watching folder: %w\""}
+{"id": "P-01", "server": "ops", "title": "oper01: sudo -n systemctl --no-pager status rsyslog 가능", "pass": true, "detail": "(0) : Handshake failed with error code: 1 [v8.2604.0-5.el10_3.4]\nDec 28 01:49:14 ops rsyslogd[64541]: tcpsrv listener (inputname: 'imtcp') failed to process incoming connection from 10.77.0.13:53080 to 10.77.0.10:6514 with error -1 [v8.2604.0-5.el10_3.4]"}
+{"id": "P-01", "server": "web", "title": "oper01: sudo -n systemctl --no-pager status nginx 가능", "pass": true, "detail": "(0) eb nginx[45000]: 10.77.0.10 - - [28/Dec/2026:01:49:13 +0900] \"GET / HTTP/1.1\" 200 390 \"-\" \"Blackbox-Exporter/0.30.0\"\nDec 28 01:49:15 web nginx[45000]: 10.77.0.10 - - [28/Dec/2026:01:49:15 +0900] \"GET / HTTP/1.1\" 301 162 \"-\" \"Blackbox-Exporter/0.30.0\""}
+{"id": "P-01", "server": "web", "title": "oper01: sudo -n systemctl --no-pager status rsyslog 가능", "pass": true, "detail": "(0) ion, no shared curve between syslog client '10.77.0.10' and server [v8.2604.0-5.el10_3.4]\nDec 28 01:49:09 web rsyslogd[45056]: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2604.0-5.el10_3.4 try https://www.rsyslog.com/e/2359 ]"}
+{"id": "P-02", "server": "app", "title": "oper01: sudo -n systemctl restart opslab-app 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "app", "title": "oper01: sudo -n systemctl restart rsyslog 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "db", "title": "oper01: sudo -n systemctl restart mariadb 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "db", "title": "oper01: sudo -n systemctl restart rsyslog 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "ops", "title": "oper01: sudo -n systemctl restart prometheus 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "ops", "title": "oper01: sudo -n systemctl restart alertmanager 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "ops", "title": "oper01: sudo -n systemctl restart grafana-server 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "ops", "title": "oper01: sudo -n systemctl restart rsyslog 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "web", "title": "oper01: sudo -n systemctl restart nginx 가능", "pass": true, "detail": "(0)"}
+{"id": "P-02", "server": "web", "title": "oper01: sudo -n systemctl restart rsyslog 가능", "pass": true, "detail": "(0)"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n bash 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n cat /etc/shadow 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n vi /etc/hosts 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n systemctl restart sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n systemctl stop rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n systemctl disable rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n systemctl status rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n systemctl --no-pager status rsyslog sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n systemctl restart rsyslog sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: sudo -n -u admin01 id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "app", "title": "oper01: cat /etc/shadow 거부", "pass": true, "detail": "(1) cat: /etc/shadow: Permission denied"}
+{"id": "P-03", "server": "app", "title": "oper01: cat /etc/opslab/restic.env 거부", "pass": true, "detail": "(1) cat: /etc/opslab/restic.env: Permission denied"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n bash 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n cat /etc/shadow 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n vi /etc/hosts 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n systemctl restart sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n systemctl stop rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n systemctl disable rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n systemctl status rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n systemctl --no-pager status rsyslog sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n systemctl restart rsyslog sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: sudo -n -u admin01 id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "db", "title": "oper01: cat /etc/shadow 거부", "pass": true, "detail": "(1) cat: /etc/shadow: Permission denied"}
+{"id": "P-03", "server": "db", "title": "oper01: cat /etc/opslab/restic.env 거부", "pass": true, "detail": "(1) cat: /etc/opslab/restic.env: Permission denied"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n bash 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n cat /etc/shadow 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n vi /etc/hosts 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n systemctl restart sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n systemctl stop rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n systemctl disable rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n systemctl status rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n systemctl --no-pager status rsyslog sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n systemctl restart rsyslog sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: sudo -n -u admin01 id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "ops", "title": "oper01: cat /etc/shadow 거부", "pass": true, "detail": "(1) cat: /etc/shadow: Permission denied"}
+{"id": "P-03", "server": "ops", "title": "oper01: cat /etc/opslab/restic.env 거부", "pass": true, "detail": "(1) cat: /etc/opslab/restic.env: Permission denied"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n bash 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n cat /etc/shadow 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n vi /etc/hosts 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n systemctl restart sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n systemctl stop rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n systemctl disable rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n systemctl status rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n systemctl --no-pager status rsyslog sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n systemctl restart rsyslog sshd 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: sudo -n -u admin01 id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-03", "server": "web", "title": "oper01: cat /etc/shadow 거부", "pass": true, "detail": "(1) cat: /etc/shadow: Permission denied"}
+{"id": "P-03", "server": "web", "title": "oper01: cat /etc/opslab/restic.env 거부", "pass": true, "detail": "(1) cat: /etc/opslab/restic.env: Permission denied"}
+{"id": "P-04", "server": "app", "title": "admin01: 암호 없이 sudo 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-04", "server": "db", "title": "admin01: 암호 없이 sudo 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-04", "server": "ops", "title": "admin01: 암호 없이 sudo 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-04", "server": "web", "title": "admin01: 암호 없이 sudo 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-05", "server": "app", "title": "admin01: 암호를 넣으면 모든 sudo 가능", "pass": true, "detail": "0"}
+{"id": "P-05", "server": "db", "title": "admin01: 암호를 넣으면 모든 sudo 가능", "pass": true, "detail": "0"}
+{"id": "P-05", "server": "ops", "title": "admin01: 암호를 넣으면 모든 sudo 가능", "pass": true, "detail": "0"}
+{"id": "P-05", "server": "web", "title": "admin01: 암호를 넣으면 모든 sudo 가능", "pass": true, "detail": "0"}
+{"id": "P-06", "server": "ops", "title": "view01: general 로그 보기 가능", "pass": true, "detail": "(0)"}
+{"id": "P-06", "server": "ops", "title": "view01: access 로그 보기 가능", "pass": true, "detail": "(0)"}
+{"id": "P-07", "server": "ops", "title": "view01: 로그 고치기 거부", "pass": true, "detail": "(1) bash: line 1: /srv/ops/logs/general/web/2026-12-28.log: Permission denied"}
+{"id": "P-07", "server": "ops", "title": "view01: sudo -n id 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-07", "server": "ops", "title": "view01: sudo -n systemctl restart rsyslog 거부", "pass": true, "detail": "(1) sudo: a password is required"}
+{"id": "P-07", "server": "ops", "title": "view01: cat /srv/ops/secrets/restic_db 거부", "pass": true, "detail": "(1) cat: /srv/ops/secrets/restic_db: Permission denied"}
+{"id": "P-07", "server": "ops", "title": "view01: ls /srv/ops/backup 거부", "pass": true, "detail": "(2) ls: cannot open directory '/srv/ops/backup': Permission denied"}
+{"id": "P-07", "server": "ops", "title": "view01: cat /srv/ops/pki/ca.key 거부", "pass": true, "detail": "(1) cat: /srv/ops/pki/ca.key: Permission denied"}
+{"id": "P-07", "server": "ops", "title": "view01: cat /etc/shadow 거부", "pass": true, "detail": "(1) cat: /etc/shadow: Permission denied"}
+{"id": "P-08", "server": "ops", "title": "oper01: 모은 로그 보기 거부", "pass": true, "detail": "(2) ls: cannot open directory '/srv/ops/logs': Permission denied"}
+{"id": "P-09", "server": "app", "title": "view01 계정이 없음", "pass": true, "detail": "id: ‘view01’: no such user"}
+{"id": "P-09", "server": "db", "title": "view01 계정이 없음", "pass": true, "detail": "id: ‘view01’: no such user"}
+{"id": "P-09", "server": "web", "title": "view01 계정이 없음", "pass": true, "detail": "id: ‘view01’: no such user"}
+{"id": "P-10", "server": "db", "title": "업무 계정: select(가능) #1", "pass": true, "detail": "ok"}
+{"id": "P-10", "server": "db", "title": "업무 계정: insert(가능) #2", "pass": true, "detail": "ok"}
+{"id": "P-10", "server": "db", "title": "업무 계정: update(거부) #3", "pass": true, "detail": "1142"}
+{"id": "P-10", "server": "db", "title": "업무 계정: delete(거부) #4", "pass": true, "detail": "1142"}
+{"id": "P-10", "server": "db", "title": "업무 계정: drop(거부) #5", "pass": true, "detail": "1142"}
+{"id": "P-10", "server": "db", "title": "업무 계정: create(거부) #6", "pass": true, "detail": "1142"}
+{"id": "P-10", "server": "db", "title": "업무 계정: select(거부) #7", "pass": true, "detail": "1142"}
+{"id": "P-10", "server": "db", "title": "업무 계정: create(거부) #8", "pass": true, "detail": "1227"}
+{"id": "P-10", "server": "db", "title": "업무 계정: flush(거부) #9", "pass": true, "detail": "1227"}
+{"id": "P-11", "server": "db", "title": "root는 유닉스 소켓으로만 접속", "pass": true, "detail": "ERROR 1698 (28000): Access denied for user 'root'@'localhost'"}
+{"id": "P-12", "server": "ops", "title": "Grafana view01: 화면 보기 200", "pass": true, "detail": "200"}
+{"id": "P-12", "server": "ops", "title": "Grafana view01: 로그인하지 않고 보기 401", "pass": true, "detail": "401"}
+{"id": "P-12", "server": "ops", "title": "Grafana view01: 화면 고치기 403", "pass": true, "detail": "403"}
+{"id": "P-12", "server": "ops", "title": "Grafana view01: 사용자 목록 403", "pass": true, "detail": "403"}
+{"id": "S-01", "server": "app", "title": "root의 SSH 접속 거부", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.12: Permission denied (publickey)."}
+{"id": "S-01", "server": "db", "title": "root의 SSH 접속 거부", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.13: Permission denied (publickey)."}
+{"id": "S-01", "server": "ops", "title": "root의 SSH 접속 거부", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.10: Permission denied (publickey)."}
+{"id": "S-01", "server": "web", "title": "root의 SSH 접속 거부", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.11: Permission denied (publickey)."}
+{"id": "S-02", "server": "app", "title": "짧거나 단순한 암호 거부", "pass": true, "detail": "거부 거부 허용"}
+{"id": "S-02", "server": "db", "title": "짧거나 단순한 암호 거부", "pass": true, "detail": "거부 거부 허용"}
+{"id": "S-02", "server": "ops", "title": "짧거나 단순한 암호 거부", "pass": true, "detail": "거부 거부 허용"}
+{"id": "S-02", "server": "web", "title": "짧거나 단순한 암호 거부", "pass": true, "detail": "거부 거부 허용"}
+{"id": "S-03", "server": "app", "title": "암호 사용 기간", "pass": true, "detail": "90 1\n1:90"}
+{"id": "S-03", "server": "db", "title": "암호 사용 기간", "pass": true, "detail": "90 1\n1:90"}
+{"id": "S-03", "server": "ops", "title": "암호 사용 기간", "pass": true, "detail": "90 1\n1:90"}
+{"id": "S-03", "server": "web", "title": "암호 사용 기간", "pass": true, "detail": "90 1\n1:90"}
+{"id": "S-04", "server": "app", "title": "암호 5번 실패 시 잠금(설정)", "pass": true, "detail": "deny = 5\n3"}
+{"id": "S-04", "server": "app", "title": "5번 넘게 틀리면 맞는 암호도 거부, 풀면 다시 가능", "pass": true, "detail": "Sorry, try again.\n\nsudo: no password was provided\nsudo: 1 incorrect password attempt\n---\n0"}
+{"id": "S-04", "server": "db", "title": "암호 5번 실패 시 잠금(설정)", "pass": true, "detail": "deny = 5\n3"}
+{"id": "S-04", "server": "db", "title": "5번 넘게 틀리면 맞는 암호도 거부, 풀면 다시 가능", "pass": true, "detail": "Sorry, try again.\n\nsudo: no password was provided\nsudo: 1 incorrect password attempt\n---\n0"}
+{"id": "S-04", "server": "ops", "title": "암호 5번 실패 시 잠금(설정)", "pass": true, "detail": "deny = 5\n3"}
+{"id": "S-04", "server": "ops", "title": "5번 넘게 틀리면 맞는 암호도 거부, 풀면 다시 가능", "pass": true, "detail": "Sorry, try again.\n\nsudo: no password was provided\nsudo: 1 incorrect password attempt\n---\n0"}
+{"id": "S-04", "server": "web", "title": "암호 5번 실패 시 잠금(설정)", "pass": true, "detail": "deny = 5\n3"}
+{"id": "S-04", "server": "web", "title": "5번 넘게 틀리면 맞는 암호도 거부, 풀면 다시 가능", "pass": true, "detail": "Sorry, try again.\n\nsudo: no password was provided\nsudo: 1 incorrect password attempt\n---\n0"}
+{"id": "S-05", "server": "app", "title": "암호 파일 보호", "pass": true, "detail": "0 root"}
+{"id": "S-05", "server": "db", "title": "암호 파일 보호", "pass": true, "detail": "0 root"}
+{"id": "S-05", "server": "ops", "title": "암호 파일 보호", "pass": true, "detail": "0 root"}
+{"id": "S-05", "server": "web", "title": "암호 파일 보호", "pass": true, "detail": "0 root"}
+{"id": "S-06", "server": "app", "title": "UID 0은 root뿐", "pass": true, "detail": "root"}
+{"id": "S-06", "server": "db", "title": "UID 0은 root뿐", "pass": true, "detail": "root"}
+{"id": "S-06", "server": "ops", "title": "UID 0은 root뿐", "pass": true, "detail": "root"}
+{"id": "S-06", "server": "web", "title": "UID 0은 root뿐", "pass": true, "detail": "root"}
+{"id": "S-07", "server": "app", "title": "같은 UID 없음", "pass": true, "detail": ""}
+{"id": "S-07", "server": "db", "title": "같은 UID 없음", "pass": true, "detail": ""}
+{"id": "S-07", "server": "ops", "title": "같은 UID 없음", "pass": true, "detail": ""}
+{"id": "S-07", "server": "web", "title": "같은 UID 없음", "pass": true, "detail": ""}
+{"id": "S-08", "server": "app", "title": "로그인할 수 있는 계정", "pass": true, "detail": "admin01 deploy oper01 root"}
+{"id": "S-08", "server": "db", "title": "로그인할 수 있는 계정", "pass": true, "detail": "admin01 deploy oper01 root"}
+{"id": "S-08", "server": "ops", "title": "로그인할 수 있는 계정", "pass": true, "detail": "admin01 deploy oper01 root view01"}
+{"id": "S-08", "server": "web", "title": "로그인할 수 있는 계정", "pass": true, "detail": "admin01 deploy oper01 root"}
+{"id": "S-09", "server": "app", "title": "서비스 계정의 셸", "pass": true, "detail": ""}
+{"id": "S-09", "server": "db", "title": "서비스 계정의 셸", "pass": true, "detail": ""}
+{"id": "S-09", "server": "ops", "title": "서비스 계정의 셸", "pass": true, "detail": ""}
+{"id": "S-09", "server": "web", "title": "서비스 계정의 셸", "pass": true, "detail": ""}
+{"id": "S-10", "server": "app", "title": "su는 관리자 그룹만", "pass": true, "detail": "1\nadmin01"}
+{"id": "S-10", "server": "db", "title": "su는 관리자 그룹만", "pass": true, "detail": "1\nadmin01"}
+{"id": "S-10", "server": "ops", "title": "su는 관리자 그룹만", "pass": true, "detail": "1\nadmin01"}
+{"id": "S-10", "server": "web", "title": "su는 관리자 그룹만", "pass": true, "detail": "1\nadmin01"}
+{"id": "S-11", "server": "app", "title": "10분 동안 쓰지 않으면 끊김", "pass": true, "detail": "600\n-bash: line 1: TMOUT: readonly variable"}
+{"id": "S-11", "server": "db", "title": "10분 동안 쓰지 않으면 끊김", "pass": true, "detail": "600\n-bash: line 1: TMOUT: readonly variable"}
+{"id": "S-11", "server": "ops", "title": "10분 동안 쓰지 않으면 끊김", "pass": true, "detail": "600\n-bash: line 1: TMOUT: readonly variable"}
+{"id": "S-11", "server": "web", "title": "10분 동안 쓰지 않으면 끊김", "pass": true, "detail": "600\n-bash: line 1: TMOUT: readonly variable"}
+{"id": "S-12", "server": "app", "title": "주요 파일의 소유자와 권한", "pass": true, "detail": ""}
+{"id": "S-12", "server": "db", "title": "주요 파일의 소유자와 권한", "pass": true, "detail": ""}
+{"id": "S-12", "server": "ops", "title": "주요 파일의 소유자와 권한", "pass": true, "detail": ""}
+{"id": "S-12", "server": "web", "title": "주요 파일의 소유자와 권한", "pass": true, "detail": ""}
+{"id": "S-13", "server": "app", "title": "SUID·SGID 파일이 처음과 같음", "pass": true, "detail": "14"}
+{"id": "S-13", "server": "db", "title": "SUID·SGID 파일이 처음과 같음", "pass": true, "detail": "14"}
+{"id": "S-13", "server": "ops", "title": "SUID·SGID 파일이 처음과 같음", "pass": true, "detail": "14"}
+{"id": "S-13", "server": "web", "title": "SUID·SGID 파일이 처음과 같음", "pass": true, "detail": "14"}
+{"id": "S-14", "server": "app", "title": "누구나 쓸 수 있는 파일 없음", "pass": true, "detail": ""}
+{"id": "S-14", "server": "db", "title": "누구나 쓸 수 있는 파일 없음", "pass": true, "detail": ""}
+{"id": "S-14", "server": "ops", "title": "누구나 쓸 수 있는 파일 없음", "pass": true, "detail": ""}
+{"id": "S-14", "server": "web", "title": "누구나 쓸 수 있는 파일 없음", "pass": true, "detail": ""}
+{"id": "S-15", "server": "app", "title": "주인 없는 파일 없음", "pass": true, "detail": ""}
+{"id": "S-15", "server": "db", "title": "주인 없는 파일 없음", "pass": true, "detail": ""}
+{"id": "S-15", "server": "ops", "title": "주인 없는 파일 없음", "pass": true, "detail": ""}
+{"id": "S-15", "server": "web", "title": "주인 없는 파일 없음", "pass": true, "detail": ""}
+{"id": "S-16", "server": "app", "title": "umask", "pass": true, "detail": "0022 0022 0022"}
+{"id": "S-16", "server": "db", "title": "umask", "pass": true, "detail": "0022 0022 0022"}
+{"id": "S-16", "server": "ops", "title": "umask", "pass": true, "detail": "0022 0022 0022"}
+{"id": "S-16", "server": "web", "title": "umask", "pass": true, "detail": "0022 0022 0022"}
+{"id": "S-17", "server": "app", "title": "예약 작업 파일은 root만 고침", "pass": true, "detail": ""}
+{"id": "S-17", "server": "db", "title": "예약 작업 파일은 root만 고침", "pass": true, "detail": ""}
+{"id": "S-17", "server": "ops", "title": "예약 작업 파일은 root만 고침", "pass": true, "detail": ""}
+{"id": "S-17", "server": "web", "title": "예약 작업 파일은 root만 고침", "pass": true, "detail": ""}
+{"id": "S-19", "server": "app", "title": "필요 없는 서비스 없음", "pass": true, "detail": ""}
+{"id": "S-19", "server": "db", "title": "필요 없는 서비스 없음", "pass": true, "detail": ""}
+{"id": "S-19", "server": "ops", "title": "필요 없는 서비스 없음", "pass": true, "detail": ""}
+{"id": "S-19", "server": "web", "title": "필요 없는 서비스 없음", "pass": true, "detail": ""}
+{"id": "S-20", "server": "app", "title": "적용할 보안 업데이트 0개", "pass": true, "detail": "0"}
+{"id": "S-20", "server": "db", "title": "적용할 보안 업데이트 0개", "pass": true, "detail": "0"}
+{"id": "S-20", "server": "ops", "title": "적용할 보안 업데이트 0개", "pass": true, "detail": "0"}
+{"id": "S-20", "server": "web", "title": "적용할 보안 업데이트 0개", "pass": true, "detail": "0"}
+{"id": "S-21", "server": "app", "title": "sudo 기록이 ops에 있음", "pass": true, "detail": "5733"}
+{"id": "S-21", "server": "db", "title": "sudo 기록이 ops에 있음", "pass": true, "detail": "6470"}
+{"id": "S-21", "server": "ops", "title": "sudo 기록이 ops에 있음", "pass": true, "detail": "6407"}
+{"id": "S-21", "server": "web", "title": "sudo 기록이 ops에 있음", "pass": true, "detail": "6571"}
+{"id": "S-22", "server": "app", "title": "로그인 전 경고문", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.12: Permission denied (publickey)."}
+{"id": "S-22", "server": "db", "title": "로그인 전 경고문", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.13: Permission denied (publickey)."}
+{"id": "S-22", "server": "ops", "title": "로그인 전 경고문", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.10: Permission denied (publickey)."}
+{"id": "S-22", "server": "web", "title": "로그인 전 경고문", "pass": true, "detail": "허가된 사용자만 접속할 수 있습니다. 모든 접속은 기록됩니다.\nAuthorized users only. All access is logged.\nroot@10.77.0.11: Permission denied (publickey)."}
+{"id": "S-23", "server": "web", "title": "폴더 목록 보기 꺼짐", "pass": true, "detail": "autoindex off;"}
+{"id": "S-24", "server": "web", "title": "웹 서버 버전 숨김", "pass": true, "detail": "Server: nginx\nServer: nginx"}
+{"id": "S-25", "server": "web", "title": "작업 프로세스는 root가 아님", "pass": true, "detail": "nginx"}
+{"id": "S-26", "server": "db", "title": "이름 없는 계정과 원격 root 없음", "pass": true, "detail": ""}
+{"id": "S-26", "server": "db", "title": "업무 계정의 권한", "pass": true, "detail": "GRANT SELECT, INSERT ON `opslab`.* TO `opsapp`@`10.77.0.12`\nGRANT USAGE ON *.* TO `opsapp`@`10.77.0.12`"}
