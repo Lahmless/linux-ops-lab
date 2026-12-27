@@ -16,7 +16,7 @@ secrets/
 *.vdi
 *.vhdx
 *.qcow2
-backup/
+/backup/
 
 # OS와 편집기
 .DS_Store

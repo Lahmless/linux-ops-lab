@@ -1,0 +1,34 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 보관 기간 정리와 복원 확인 도구
+  ansible.builtin.copy: {src: "{{ item }}", dest: "/usr/local/sbin/{{ item }}", mode: "0755"}
+  loop: [opslab-backup-prune, opslab-restore-verify]
+
+- name: 보관 기간 정리 예약
+  ansible.builtin.include_role: {name: timer}
+  vars:
+    timer_name: opslab-backup-prune
+    timer_description: 보관 기간이 지난 백업 정리
+    timer_calendar: "*-*-* 04:00:00"
+    timer_command: /usr/local/sbin/opslab-job backup-prune /usr/local/sbin/opslab-backup-prune
+
+- name: 복원 확인 예약
+  ansible.builtin.include_role: {name: timer}
+  vars:
+    timer_name: opslab-restore-verify
+    timer_description: 백업을 임시 DB에 되살려 원본과 비교
+    timer_calendar: "Sun *-*-* 03:00:00"
+    timer_command: /usr/local/sbin/opslab-job restore-verify /usr/local/sbin/opslab-restore-verify
+
+- name: PC에도 둘 비밀값
+  ansible.builtin.file: {path: /srv/ops/secrets/pc, state: directory, mode: "0700"}
+
+- name: 백업 암호와 인증 기관 인증서를 PC로 가져갈 수 있게 준비
+  ansible.builtin.copy: {src: "{{ item.from }}", dest: "/srv/ops/secrets/pc/{{ item.to }}", mode: "0600"}
+  diff: false
+  loop:
+    - {from: /srv/ops/pki/ca.crt, to: ca.crt}
+    - {from: /srv/ops/secrets/restic_ops, to: restic_ops.txt}
+    - {from: /srv/ops/secrets/restic_web, to: restic_web.txt}
+    - {from: /srv/ops/secrets/restic_app, to: restic_app.txt}
+    - {from: /srv/ops/secrets/restic_db, to: restic_db.txt}
+  loop_control: {label: "{{ item.to }}"}

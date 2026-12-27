@@ -1,0 +1,35 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 백업 보관소(ops)
+  ansible.builtin.include_tasks: store.yml
+  when: inventory_hostname == 'ops'
+
+- name: 백업 접속 정보(서버마다 다른 암호)
+  ansible.builtin.template: {src: restic.env.j2, dest: /etc/opslab/restic.env, mode: "0600"}
+  diff: false
+
+- name: 백업 도구
+  ansible.builtin.copy: {src: opslab-backup, dest: /usr/local/sbin/opslab-backup, mode: "0755"}
+
+- name: 암호화된 저장소 만들기
+  ensure_state: {test: opslab-backup ready, apply: opslab-backup init}
+
+- name: 예약 작업
+  ansible.builtin.include_role: {name: timer}
+  vars:
+    timer_name: "opslab-backup-{{ item.task }}"
+    timer_description: "백업: {{ item.what }}"
+    timer_calendar: "{{ item.at }}"
+    timer_command: "/usr/local/sbin/opslab-job backup-{{ item.task }} /usr/local/sbin/opslab-backup {{ item.task }}"
+  loop: "{{ backup_tasks[inventory_hostname] | default(backup_tasks.default) }}"
+  loop_control: {label: "{{ item.task }}"}
+
+- name: 한 번도 성공한 적이 없는 백업은 지금 실행
+  ensure_state:
+    test: "grep -q last_success /var/lib/opslab/textfile/job_backup-{{ item.task }}.prom"
+    apply: "systemctl start opslab-backup-{{ item.task }}.service"
+  loop: "{{ backup_tasks[inventory_hostname] | default(backup_tasks.default) }}"
+  loop_control: {label: "{{ item.task }}"}
+
+- name: 보관 기간 정리와 복원 확인(ops)
+  ansible.builtin.include_tasks: maintain.yml
+  when: inventory_hostname == 'ops'

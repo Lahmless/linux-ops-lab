@@ -1,0 +1,25 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 가장 최근 DB 백업을 ops의 임시 DB에 되살리고, 다시 내보낸 결과가 백업과 같은지 비교한다.
+set -Eeuo pipefail
+cd /
+work=$(mktemp -d /srv/ops/restore-test.XXXXXX)
+stop() {
+  [ -s "$work/pid" ] && kill "$(< "$work/pid")" && while [ -s "$work/pid" ]; do sleep 0.2; done
+  find "$work" -delete
+}
+trap stop EXIT
+RESTIC_PASSWORD=$(< /srv/ops/secrets/restic_db); export RESTIC_PASSWORD
+runuser -u restserver -- /usr/local/bin/restic --no-cache -q -r /srv/ops/backup/db dump --tag db-full latest /opslab.sql > "$work/backup.sql"
+mkdir "$work/data"; chown -R mysql:mysql "$work"
+mariadb-install-db --no-defaults --user=mysql --datadir="$work/data" --auth-root-authentication-method=normal --skip-test-db >/dev/null
+/usr/libexec/mariadbd --no-defaults --user=mysql --datadir="$work/data" --socket="$work/sock" --pid-file="$work/pid" \
+  --skip-networking --innodb-buffer-pool-size=64M --character-set-server=utf8mb4 2> "$work/error.log" &
+for _ in $(seq 100); do mariadb-admin --no-defaults -S "$work/sock" ping >/dev/null 2>&1 && break; sleep 0.2; done
+mariadb --no-defaults -S "$work/sock" < "$work/backup.sql"
+mariadb-dump --no-defaults -S "$work/sock" --single-transaction --routines --events --triggers --databases opslab > "$work/again.sql"
+# 내보낸 시각과 서버 정보가 적힌 주석 줄만 빼고 비교한다
+same() { grep -v '^--' "$1" | sed '/^$/d'; }
+cmp <(same "$work/backup.sql") <(same "$work/again.sql")
+mariadb --no-defaults -S "$work/sock" -NBe 'SELECT CONCAT("복원한 표 opslab.checks: ", COUNT(*), "건, 마지막 ", IFNULL(MAX(checked_at), "없음")) FROM opslab.checks; CHECKSUM TABLE opslab.checks'
+echo "복원 확인: 백업과 같음"

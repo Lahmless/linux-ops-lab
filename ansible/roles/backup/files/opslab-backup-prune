@@ -1,0 +1,15 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 보관 기간이 지난 백업을 지운다. 보관소는 추가만 받으므로 ops에서 파일을 직접 다뤄야 지울 수 있다.
+set -Eeuo pipefail
+cd /
+for server in ops web app db; do
+  RESTIC_PASSWORD=$(< "/srv/ops/secrets/restic_$server"); export RESTIC_PASSWORD
+  r() { runuser -u restserver -- /usr/local/bin/restic --no-cache --quiet -r "/srv/ops/backup/$server" "$@"; }
+  r forget --tag etc --keep-daily 7 --keep-weekly 4
+  if [ "$server" = db ]; then
+    r forget --tag db-full --keep-daily 7 --keep-weekly 4
+    r forget --tag db-binlog --keep-within 8d
+  fi
+  r prune
+done

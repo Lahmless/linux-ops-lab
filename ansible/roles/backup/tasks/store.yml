@@ -1,0 +1,45 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+- name: 보관소와 복원 확인에 쓰는 패키지
+  ansible.builtin.dnf: {name: [httpd-tools, mariadb-server], install_weak_deps: false}
+
+- name: 보관소 전용 계정
+  ansible.builtin.user: {name: restserver, uid: 911, system: true, shell: /sbin/nologin, home: /srv/ops/backup, create_home: false, groups: opslab-tls}
+
+- name: 보관소 폴더
+  ansible.builtin.file: {path: /srv/ops/backup, state: directory, owner: restserver, group: restserver, mode: "0700"}
+
+- name: 보관소 접속 암호 파일
+  ansible.builtin.file: {path: /etc/opslab/htpasswd, state: touch, group: restserver, mode: "0640", access_time: preserve, modification_time: preserve}
+
+- name: 보관소 접속 암호
+  ensure_state:
+    test: htpasswd -vi /etc/opslab/htpasswd {{ item }} < /srv/ops/secrets/rest_{{ item }}
+    apply: htpasswd -Bi /etc/opslab/htpasswd {{ item }} < /srv/ops/secrets/rest_{{ item }}
+  vars:
+    # 암호 파일이 없으면 이때 만들어진다
+    secret: "{{ lookup('password', '/srv/ops/secrets/rest_' + item + ' length=32 chars=ascii_letters,digits') }}"
+  when: secret | length > 0
+  loop: "{{ access_servers | list }}"
+  notify: 보관소 다시 시작
+
+- name: 보관소 서비스(추가만 되고 지울 수 없음)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/opslab-rest-server.service
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=백업 보관소(추가 전용)
+      [Service]
+      User=restserver
+      ExecStart=/usr/local/bin/rest-server --path /srv/ops/backup --listen :8000 --tls --tls-cert /etc/opslab/tls.crt --tls-key /etc/opslab/tls.key --htpasswd-file /etc/opslab/htpasswd --private-repos --append-only
+      Restart=on-failure
+      NoNewPrivileges=yes
+      [Install]
+      WantedBy=multi-user.target
+  notify: 보관소 다시 시작
+
+- name: 보관소 켜기
+  ansible.builtin.systemd_service: {name: opslab-rest-server, enabled: true, state: started, daemon_reload: true}
+
+- name: 바로 적용
+  ansible.builtin.meta: flush_handlers

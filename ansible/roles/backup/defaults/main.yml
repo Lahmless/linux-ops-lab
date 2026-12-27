@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+backup_tasks:
+  default:
+    - {task: etc, what: 서버 설정, at: "*-*-* 02:00:00"}
+  db:
+    - {task: etc, what: 서버 설정, at: "*-*-* 02:00:00"}
+    - {task: db-full, what: DB 전체, at: "*-*-* 01:30:00"}
+    - {task: db-binlog, what: DB 변경 기록, at: "*-*-* *:00/30:00"}

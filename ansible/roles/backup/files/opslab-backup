@@ -1,0 +1,21 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 백업을 암호화해 ops의 보관소로 보낸다. restic이 보내기 전에 암호화한다.
+set -Eeuo pipefail
+set -a; . /etc/opslab/restic.env; set +a
+case $1 in
+  ready) timeout 60 restic cat config >/dev/null ;;
+  init) timeout 60 restic init ;;
+  etc) restic backup --quiet --tag etc /etc ;;
+  db-full)
+    # 덤프가 중간에 실패하면 restic도 실패하도록 명령을 직접 실행하게 한다
+    restic backup --quiet --tag db-full --stdin-filename opslab.sql --stdin-from-command -- \
+      mariadb-dump --single-transaction --master-data=2 --routines --events --triggers --databases opslab ;;
+  db-binlog)
+    # 쓰고 있던 파일을 닫고, 닫힌 파일만 보낸다
+    mariadb -e 'FLUSH BINARY LOGS'
+    mapfile -t closed < <(mariadb -NBe 'SHOW BINARY LOGS' | cut -f1 | head -n -1 | sed 's#^#/var/lib/mysql/#')
+    [ ${#closed[@]} -gt 0 ]
+    restic backup --quiet --tag db-binlog "${closed[@]}" ;;
+  *) echo "쓰는 법: opslab-backup ready|init|etc|db-full|db-binlog" >&2; exit 2 ;;
+esac
