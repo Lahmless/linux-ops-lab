@@ -1,0 +1,58 @@
+#!/bin/bash
+# Copyright (c) 2026 Jong Seo Im. All rights reserved.
+# 점검 기록 DB를 되살린다(ops에서 실행). 전체 백업을 넣고, 그 뒤의 변경 기록(binlog)을 이어서 적용한다.
+#   opslab-db-restore before-drop   표를 지운 경우: db에 남은 변경 기록을 DROP TABLE 직전까지 적용
+#   opslab-db-restore from-backup   db를 통째로 잃은 경우: ops에 보관한 변경 기록을 끝까지 적용
+# 되살리는 동안 새 기록이 끼어들지 않게 점검용 페이지를 먼저 멈춰야 한다.
+set -Eeuo pipefail
+mode=${1:-}
+[[ $mode == before-drop || $mode == from-backup ]] || { echo "쓰는 법: opslab-db-restore before-drop|from-backup" >&2; exit 2; }
+cd /
+on() { ssh -i /srv/ops/ssh/deploy -o UserKnownHostsFile=/srv/ops/ssh/known_hosts -o BatchMode=yes "deploy@$1" "sudo $2"; }
+if on app 'systemctl is-active --quiet opslab-app'; then echo "점검용 페이지(app의 opslab-app)를 먼저 멈추세요." >&2; exit 1; fi
+
+work=$(mktemp -d /srv/ops/db-restore.XXXXXX)
+trap 'find "$work" -delete' EXIT
+chown restserver "$work"
+RESTIC_PASSWORD=$(< /srv/ops/secrets/restic_db); export RESTIC_PASSWORD
+r() { runuser -u restserver -- /usr/local/bin/restic --no-cache -q -r /srv/ops/backup/db "$@"; }
+
+r dump --tag db-full latest /opslab.sql > "$work/full.sql"
+# 전체 백업을 뜬 순간의 변경 기록 위치
+read -r first position < <(sed -nE "s/^-- CHANGE MASTER TO MASTER_LOG_FILE='([^']+)', MASTER_LOG_POS=([0-9]+);.*/\1 \2/p" "$work/full.sql" | head -1)
+[ -n "$position" ]
+mkdir "$work/binlog"; chown restserver "$work/binlog"
+if [ "$mode" = before-drop ]; then
+  on db "mariadb -e 'FLUSH BINARY LOGS'"
+  on db "bash -c 'cd /var/lib/mysql && tar -cf - binlog.0*'" | tar -C "$work/binlog" -xf -
+else
+  r restore --tag db-binlog latest --target "$work/restored"
+  find "$work/restored" -name 'binlog.0*' -exec mv -t "$work/binlog" {} +
+fi
+# 전체 백업보다 앞선 변경 기록은 필요 없다
+logs=()
+for f in "$work"/binlog/binlog.0*; do [[ ${f##*/} < $first ]] || logs+=("$f"); done
+if [ ${#logs[@]} -eq 0 ] && [ "$mode" = before-drop ]; then echo "이어서 적용할 변경 기록이 없습니다: $first" >&2; exit 1; fi
+
+stop=()
+if [ "$mode" = before-drop ]; then
+  # 마지막 DROP TABLE을 찾아, 그 작업이 시작되는 위치(GTID)에서 멈춘다
+  for i in "${!logs[@]}"; do
+    at=$(mariadb-binlog --base64-output=never "${logs[$i]}" 2>/dev/null | awk '
+      /^# at / { here = $3 } / GTID [0-9]+-[0-9]+-[0-9]+/ { start = here }
+      /^DROP TABLE .*checks/ { found = start } END { if (found) print found }')
+    [ -n "$at" ] && stop=("$i" "$at")
+  done
+  [ ${#stop[@]} -eq 2 ] || { echo "변경 기록에서 DROP TABLE을 찾지 못했습니다." >&2; exit 1; }
+  logs=("${logs[@]:0:$((stop[0] + 1))}")
+  echo "DROP TABLE 위치: ${logs[-1]##*/} ${stop[1]}"
+fi
+echo "전체 백업 위치: $first $position, 이어서 적용할 변경 기록 ${#logs[@]}개"
+on db mariadb < "$work/full.sql"
+if [ ${#logs[@]} -gt 0 ]; then
+  # 여러 파일을 한 번에 넘기면 시작 위치는 첫 파일에, 멈출 위치는 마지막 파일에 적용된다
+  start=(); [ "${logs[0]##*/}" = "$first" ] && start=(--start-position="$position")
+  mariadb-binlog "${start[@]}" ${stop[1]:+--stop-position="${stop[1]}"} --database=opslab "${logs[@]}" > "$work/changes.sql"
+  on db mariadb < "$work/changes.sql"
+fi
+on db "mariadb -NBe 'SELECT CONCAT(\"되살린 기록: \", COUNT(*), \"건, 마지막 \", MAX(checked_at)) FROM opslab.checks'"

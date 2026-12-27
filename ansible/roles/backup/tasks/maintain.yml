@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Jong Seo Im. All rights reserved.
 - name: 보관 기간 정리와 복원 확인 도구
   ansible.builtin.copy: {src: "{{ item }}", dest: "/usr/local/sbin/{{ item }}", mode: "0755"}
-  loop: [opslab-backup-prune, opslab-restore-verify]
+  loop: [opslab-backup-prune, opslab-restore-verify, opslab-db-restore]
 
 - name: 보관 기간 정리 예약
   ansible.builtin.include_role: {name: timer}
