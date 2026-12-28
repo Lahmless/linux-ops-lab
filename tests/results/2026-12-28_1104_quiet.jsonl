@@ -1,0 +1,13 @@
+{"id": "FR-18", "server": "app", "title": "node 10.77.0.12:9100 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "db", "title": "node 10.77.0.13:9100 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "db", "title": "mysql 10.77.0.13:9104 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "ops", "title": "node 127.0.0.1:9100 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "ops", "title": "tls ops:3000 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "ops", "title": "tls ops:6514 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "ops", "title": "tls ops:8000 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "ops", "title": "2026-12-28 05:00부터 6시간 동안 조건에 걸린 알림 없음", "pass": true, "detail": "[]"}
+{"id": "FR-18", "server": "ops", "title": "2026-12-28 05:00부터 6시간 동안 알림 메일 0건", "pass": true, "detail": "[]"}
+{"id": "FR-18", "server": "web", "title": "node 10.77.0.11:9100 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "web", "title": "redirect http://web/ 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "web", "title": "page https://web/ 지표에 빈 구간이 없음", "pass": true, "detail": "1440개 / 1440개"}
+{"id": "FR-18", "server": "web", "title": "점검용 페이지가 내내 정상", "pass": true, "detail": "[{'metric': {'instance': 'https://web/', 'job': 'page', 'server': 'web'}, 'value': [1798423200, '1']}]"}
